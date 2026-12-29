@@ -1,6 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
-import { createApi } from '../src/lib/api';
+import { createApi, readFrom } from '../src/lib/api';
 import { TEXTS } from '../src/lib/translate';
+import { collect, totals } from './blocks';
 import { ALERTS, plan, write } from './messages';
 import { createSenderKeys, fromBase64Url, push } from './push';
 import { look } from './watch';
@@ -129,7 +130,62 @@ export class Alerts extends DurableObject {
     );
   }
 
+  async blocks() {
+    return totals(await this.store.get('blocks'));
+  }
+
+  /** Whether the NHL has been answering, to look at when something is off. */
+  async health() {
+    return (await this.store.get('health')) ?? {};
+  }
+
+  /** Runs one step, keeps what it learned and survives the NHL being down. */
+  async step(name, work) {
+    const before = await this.store.get(name);
+    try {
+      const { state, events = [] } = await work(before);
+      if (JSON.stringify(state) !== JSON.stringify(before)) {
+        await this.store.put(name, state);
+      }
+      return events;
+    } catch (error) {
+      console.warn(`${name} will try again in a minute`, error);
+      return [];
+    }
+  }
+
   async tick() {
+    const now = Date.now();
+    // Both steps may want the same thing, so ask the NHL once per run.
+    const answers = new Map();
+    const news = {};
+    const fromNhl = readFrom(this.env.NHL ?? NHL);
+    const ask = async (path) => {
+      const at = new Date(now).toISOString();
+      try {
+        const answer = await fromNhl(path);
+        news.lastAnswer = at;
+        return answer;
+      } catch (error) {
+        news.lastProblem = `${at} ${error.message}`;
+        throw error;
+      }
+    };
+    const api = createApi((path) => {
+      if (!answers.has(path)) answers.set(path, ask(path));
+      return answers.get(path);
+    });
+
+    await this.step('blocks', async (before) => ({
+      state: await collect(api, before, now),
+    }));
+    await this.alert(now, (before) => look(api, before, now));
+    if (answers.size > 0) {
+      await this.store.put('health', { ...(await this.health()), ...news });
+    }
+  }
+
+  async alert(now, watch) {
     const subscribers = [
       ...(await this.store.list({ prefix: 'sub:' })).values(),
     ];
@@ -138,18 +194,7 @@ export class Alerts extends DurableObject {
       await this.store.delete('watch');
       return;
     }
-    const now = Date.now();
-    const before = await this.store.get('watch');
-    let events = [];
-    try {
-      const seen = await look(createApi(this.env.NHL ?? NHL), before, now);
-      events = seen.events;
-      if (JSON.stringify(seen.state) !== JSON.stringify(before)) {
-        await this.store.put('watch', seen.state);
-      }
-    } catch (error) {
-      console.warn('The NHL did not answer, trying again in a minute', error);
-    }
+    const events = await this.step('watch', watch);
     const { messages, changed } = plan(events, subscribers, now);
     for (const subscriber of changed) {
       await this.store.put(subscriber.id, subscriber);
@@ -166,6 +211,17 @@ async function route(request, env) {
   const wanted = `${request.method} ${pathname}`;
   if (wanted === 'GET /key') {
     return Response.json({ key: await theOne(env).publicKey() });
+  }
+  if (wanted === 'GET /health') {
+    return Response.json(await theOne(env).health());
+  }
+  if (wanted === 'GET /blocks') {
+    const blocks = await theOne(env).blocks();
+    return blocks
+      ? Response.json(blocks, {
+          headers: { 'Cache-Control': 'public, max-age=300' },
+        })
+      : new Response(null, { status: 404 });
   }
   if (wanted === 'POST /subscribe' || wanted === 'POST /unsubscribe') {
     const input = await request.json().catch(() => null);

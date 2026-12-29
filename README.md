@@ -25,12 +25,12 @@ All of it is from the NHL's public web API (`api-web.nhle.com`), which browsers
 can't call directly because it sends no CORS headers. The site has its own small
 API in `api/`, hosted as Azure Static Web Apps managed functions:
 
-- `/api/nhl/*` forwards the handful of NHL requests the app needs.
+- `/api/nhl/*` forwards the handful of NHL requests the app needs. The NHL
+  limits how often it may be asked, so answers are kept in memory, and the last
+  good one is used when it says no.
 - `/api/calendar.ics` is the calendar feed. Add `?before=23&tz=Europe/Stockholm`
   for only the games that start before 23:00 there, and `lang=sv` for Swedish.
 
-- `/api/blocks/WSH` adds up blocked shots per player from every boxscore, since
-  the NHL's season totals leave them out.
 - `/api/news` collects NHL.com articles and clips tagged with him and public
   Bluesky posts. Google News and Bing don't allow their feeds on websites, and X
   charges per post, so the app only links to a search there.
@@ -45,7 +45,9 @@ In development, Vite runs the same code (`tools/localApi.js`).
 `alerts/` is a small Cloudflare worker that looks at the NHL once a minute and
 sends notifications: in the lineup or not, goals and assists, results and a new
 team. It has its own storage for subscribers, makes its own sender keys and fits
-in Cloudflare's free plan. The app hides alerts for as long as the worker doesn't
+in Cloudflare's free plan. It also counts blocked shots per player (`/blocks`), reading each boxscore once
+and saving the result, since the NHL's season totals leave them out. `/health`
+says when the NHL last answered. The app hides alerts for as long as the worker doesn't
 answer.
 
 To set it up once:

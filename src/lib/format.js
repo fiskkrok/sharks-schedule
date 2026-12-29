@@ -52,6 +52,13 @@ export function createFormat(text, timeZone) {
   const shortDay = dates({ weekday: 'short', day: 'numeric', month: 'short' });
   const day = (iso) => shortDay(iso).replace(/[,.]/g, '');
   const month = dates({ month: 'long', year: 'numeric' });
+  const dayAndMonth = dates({ day: 'numeric', month: 'short' });
+  const fullDate = dates({ day: 'numeric', month: 'short', year: 'numeric' });
+  /** "26 Dec", with the year once it is a while ago. */
+  const date = (iso, now = new Date()) =>
+    (now - new Date(iso) < 300 * 86_400_000 ? dayAndMonth : fullDate)(
+      iso
+    ).replace('.', '');
   const weekday = dates({ weekday: 'long' });
 
   /**
@@ -95,5 +102,5 @@ export function createFormat(text, timeZone) {
       maximumFractionDigits: decimals,
     }).format(share);
 
-  return { time, day, month, spokenDay, countdown, number, percent };
+  return { time, day, date, month, spokenDay, countdown, number, percent };
 }

@@ -25,13 +25,39 @@ All of it is from the NHL's public web API (`api-web.nhle.com`), which browsers
 can't call directly because it sends no CORS headers. The site has its own small
 API in `api/`, hosted as Azure Static Web Apps managed functions:
 
-- `/api/nhl/*` forwards the handful of NHL requests the app needs. In
-  development Vite does this instead (`vite.config.js`).
+- `/api/nhl/*` forwards the handful of NHL requests the app needs.
 - `/api/calendar.ics` is the calendar feed. Add `?before=23&tz=Europe/Stockholm`
   for only the games that start before 23:00 there, and `lang=sv` for Swedish.
 
+- `/api/blocks/WSH` adds up blocked shots per player from every boxscore, since
+  the NHL's season totals leave them out.
+- `/api/news` collects NHL.com articles and clips tagged with him and public
+  Bluesky posts. Google News and Bing don't allow their feeds on websites, and X
+  charges per post, so the app only links to a search there.
+
+In development, Vite runs the same code (`tools/localApi.js`).
+
 `npm run build:api` bundles it, with the code it shares with the app, into
 `build/api`. The NHL API is undocumented and can change without notice.
+
+## Alerts
+
+`alerts/` is a small Cloudflare worker that looks at the NHL once a minute and
+sends notifications: in the lineup or not, goals and assists, results and a new
+team. It has its own storage for subscribers, makes its own sender keys and fits
+in Cloudflare's free plan. The app hides alerts for as long as the worker doesn't
+answer.
+
+To set it up once:
+
+1. In Cloudflare, create an API token from the template "Edit Cloudflare
+   Workers", on the account that has the `symc6ztyp5.workers.dev` address.
+2. In this repository, add it as an Actions secret named `CLOUDFLARE_API_TOKEN`.
+
+After that `.github/workflows/alerts.yml` deploys it on every change on `main`.
+It can also be started by hand under Actions. On another account, change
+`ALERTS_URL` in `src/config.js`. On another domain, change `SITE` in
+`alerts/index.js`.
 
 ## How it fits together
 
@@ -45,7 +71,8 @@ API in `api/`, hosted as Azure Static Web Apps managed functions:
 | `src/lib/winEstimate.js`   | The win chance, and how it was checked                |
 | `src/hooks/useLiveGame.js` | Polls the boxscore while a game is on                 |
 | `src/lib/calendar.js`      | Writes the calendar feed                              |
-| `api/`                     | The proxy and the calendar feed                       |
+| `api/`                     | The proxy, calendar feed, blocked shots and news      |
+| `alerts/`                  | The worker that sends alerts                          |
 | `src/lib/text/`            | Every text, one file per language                     |
 | `tools/homeScreen.js`      | Icons and manifest per team, made at build time       |
 | `src/sw.js`                | Service worker, so the app opens offline              |

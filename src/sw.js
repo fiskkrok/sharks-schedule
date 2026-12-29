@@ -54,3 +54,28 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
+// Sent by the alerts worker, see alerts/messages.js.
+self.addEventListener('push', (event) => {
+  const { title, body, tag, url } = event.data.json();
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      tag, // a correction replaces the message it corrects
+      data: { url },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: 'window', includeUncontrolled: true })
+      .then(([open]) =>
+        open
+          ? open.focus()
+          : self.clients.openWindow(event.notification.data.url)
+      )
+  );
+});

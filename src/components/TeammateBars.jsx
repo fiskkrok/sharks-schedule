@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAsync } from '../hooks/useAsync';
-import { api } from '../api';
+import { api, site } from '../api';
 import { clock } from '../lib/format';
 import { useText } from '../text';
 
@@ -8,12 +8,18 @@ const METRICS = [
   { key: 'toi', of: (p) => p.avgTimeOnIcePerGame / 60, show: clock },
   { key: 'points', of: (p) => p.points, show: String },
   { key: 'shots', of: (p) => p.shots, show: String },
+  { key: 'blocked', of: (p, blocks) => blocks[p.playerId] ?? 0, show: String },
 ];
+
+// Blocked shots take a while to add up, so only fetch them when asked for.
+const loadBlocks = async (team) => (team ? site.blocks(team) : null);
 
 export default function TeammateBars({ team, season, playerId, group }) {
   const text = useText();
   const { data, error } = useAsync(api.clubStats, team, season);
   const [metric, setMetric] = useState(METRICS[0]);
+  const wantsBlocks = metric.key === 'blocked';
+  const blocks = useAsync(loadBlocks, wantsBlocks ? team : null);
 
   if (error && !data) return <p>{text.teammatesFailed}</p>;
   if (!data) return <p className="text-muted">{text.loadingTeammates}</p>;
@@ -24,14 +30,18 @@ export default function TeammateBars({ team, season, playerId, group }) {
       id: p.playerId,
       name: p.lastName.default,
       games: p.gamesPlayed,
-      value: metric.of(p),
+      value: metric.of(p, blocks.data?.blocks ?? {}),
     }))
     .sort((a, b) => b.value - a.value);
   const top = Math.max(...rows.map((row) => row.value), 1);
 
   return (
     <div>
-      <div role="group" aria-label={text.compareBy} className="flex gap-5">
+      <div
+        role="group"
+        aria-label={text.compareBy}
+        className="flex gap-5 overflow-x-auto"
+      >
         {METRICS.map((item) => (
           <button
             key={item.key}
@@ -40,35 +50,45 @@ export default function TeammateBars({ team, season, playerId, group }) {
             onClick={() => setMetric(item)}
             className="min-h-11 border-b-2 border-transparent text-muted aria-pressed:border-accent aria-pressed:font-semibold aria-pressed:text-ink"
           >
-            {text.stat[item.key]}
+            {item.key === 'blocked'
+              ? text.stat.blocksShort
+              : text.stat[item.key]}
           </button>
         ))}
       </div>
-      <ol className="mt-3 space-y-2">
-        {rows.map((row) => {
-          const him = row.id === playerId;
-          return (
-            <li
-              key={row.id}
-              className={`grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 ${him ? 'font-bold' : ''}`}
-            >
-              <span className="truncate">{row.name}</span>
-              <span>
-                <span
-                  className={`block h-3.5 rounded-r-[4px] ${him ? 'bg-accent' : 'bg-quiet'}`}
-                  style={{ width: `${(row.value / top) * 100}%` }}
-                />
-              </span>
-              <span className="text-right tabular-nums">
-                {metric.show(row.value)}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="mt-3 text-[0.9375rem] text-muted">
-        {metric.key === 'toi' ? text.averagePerGame : text.seasonTotals}
-      </p>
+      {wantsBlocks && !blocks.data ? (
+        <p className="mt-3 text-muted">
+          {blocks.error ? text.blocksFailed : text.loadingBlocks}
+        </p>
+      ) : (
+        <>
+          <ol className="mt-3 space-y-2">
+            {rows.map((row) => {
+              const him = row.id === playerId;
+              return (
+                <li
+                  key={row.id}
+                  className={`grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 ${him ? 'font-bold' : ''}`}
+                >
+                  <span className="truncate">{row.name}</span>
+                  <span>
+                    <span
+                      className={`block h-3.5 rounded-r-[4px] ${him ? 'bg-accent' : 'bg-quiet'}`}
+                      style={{ width: `${(row.value / top) * 100}%` }}
+                    />
+                  </span>
+                  <span className="text-right tabular-nums">
+                    {metric.show(row.value)}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-3 text-[0.9375rem] text-muted">
+            {metric.key === 'toi' ? text.averagePerGame : text.seasonTotals}
+          </p>
+        </>
+      )}
     </div>
   );
 }

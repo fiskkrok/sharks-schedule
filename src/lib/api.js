@@ -27,5 +27,8 @@ export function createApi(base) {
     clubStats: (team, season) => getJson(`club-stats/${team}/${season}/2`),
     edge: (id, season) => getJson(`edge/skater-detail/${id}/${season}/2`),
     boxscore: (gameId) => getJson(`gamecenter/${gameId}/boxscore`),
+    // Only the alerts worker uses these two.
+    playByPlay: (gameId) => getJson(`gamecenter/${gameId}/play-by-play`),
+    rightRail: (gameId) => getJson(`gamecenter/${gameId}/right-rail`),
   };
 }

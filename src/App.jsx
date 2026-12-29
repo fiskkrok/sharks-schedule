@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
+import AlertsSheet from './components/AlertsSheet';
 import CalendarDialog from './components/CalendarDialog';
 import CareerView from './components/CareerView';
 import GameDialog from './components/GameDialog';
 import GameList from './components/GameList';
 import InstallLink from './components/InstallLink';
+import NewsView from './components/NewsView';
 import NextGame from './components/NextGame';
 import SeasonView from './components/SeasonView';
 import Sweater from './components/Sweater';
 import { LATEST_START, PLAYER_ID } from './config';
+import { useAlerts } from './hooks/useAlerts';
 import { useAsync } from './hooks/useAsync';
 import { useLiveGame } from './hooks/useLiveGame';
 import { useMode } from './hooks/useMode';
@@ -19,9 +22,10 @@ import { readStore, writeStore } from './lib/store';
 import { applyTheme } from './lib/theme';
 import { useText } from './text';
 
-const TABS = ['games', 'season', 'career'];
+const TABS = ['games', 'season', 'career', 'news'];
 const loadApp = (id) => loadPlayer(api, id);
 const SAVED = 'season-v2'; // change the number when the shape of the data does
+const LINK = 'min-h-11 font-semibold text-accent underline underline-offset-4';
 const STALE_MS = 10 * 60 * 1000;
 
 const tabFromHash = () =>
@@ -161,6 +165,8 @@ function Content({ season, live, now, mode, tab, onOpen }) {
   const text = useText();
   const [earlyOnly, setEarlyOnly] = useState(() => readStore('early') ?? false);
   const [calendar, setCalendar] = useState(false);
+  const [alertsOpen, setAlertsOpen] = useState(false);
+  const alerts = useAlerts(text.code);
   const { player, team, games, standings } = season;
   const firstName = player.firstName.default;
   const results = games.filter((game) => game.state === 'final').reverse();
@@ -203,20 +209,20 @@ function Content({ season, live, now, mode, tab, onOpen }) {
       )}
       <nav
         aria-label={text.sections}
-        className="sticky top-0 z-10 flex border-y border-line bg-page px-5"
+        className="sticky top-0 z-10 flex gap-x-[clamp(0.5rem,4.5vw,1.75rem)] border-y border-line bg-page px-5"
       >
         {TABS.map((item) => (
           <a
             key={item}
             href={`#${item}`}
             aria-current={item === tab ? 'page' : undefined}
-            className="mr-7 flex min-h-12 items-center border-b-3 border-transparent text-muted aria-[current]:border-accent aria-[current]:font-semibold aria-[current]:text-ink"
+            className="flex min-h-12 items-center border-b-3 max-[340px]:text-base border-transparent text-muted aria-[current]:border-accent aria-[current]:font-semibold aria-[current]:text-ink"
           >
             {text.tabs[item]}
           </a>
         ))}
       </nav>
-      {!team && tab !== 'career' && (
+      {!team && ['games', 'season'].includes(tab) && (
         <p className="px-5 pt-7">{text.noTeamBody(firstName)}</p>
       )}
       {team && tab === 'games' && (
@@ -228,16 +234,25 @@ function Content({ season, live, now, mode, tab, onOpen }) {
             mode={mode}
             empty={filtered ? text.noneEarly(LATEST_START) : text.noneAhead}
             onOpen={onOpen}
-            action={
+          >
+            <p className="flex flex-wrap gap-x-6 px-5">
               <button
                 type="button"
                 onClick={() => setCalendar(true)}
-                className="min-h-11 font-semibold text-accent underline underline-offset-4"
+                className={LINK}
               >
                 {text.addToCalendar}
               </button>
-            }
-          >
+              {alerts.status !== 'hidden' && (
+                <button
+                  type="button"
+                  onClick={() => setAlertsOpen(true)}
+                  className={LINK}
+                >
+                  {alerts.status === 'on' ? text.alertsLinkOn : text.alertsLink}
+                </button>
+              )}
+            </p>
             {canFilter && (
               <label className="mx-5 flex min-h-11 items-center gap-3">
                 <input
@@ -274,7 +289,11 @@ function Content({ season, live, now, mode, tab, onOpen }) {
       {tab === 'career' && (
         <CareerView player={player} team={team} mode={mode} />
       )}
+      {tab === 'news' && <NewsView team={team} />}
       <InstallLink />
+      {alertsOpen && (
+        <AlertsSheet control={alerts} onClose={() => setAlertsOpen(false)} />
+      )}
       {calendar && (
         <CalendarDialog
           earlyOnly={filtered}

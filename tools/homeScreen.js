@@ -23,7 +23,10 @@ export function iconSvg(name) {
 }
 
 const iconPng = (name, size) =>
-  new Resvg(iconSvg(name), { fitTo: { mode: 'width', value: size } })
+  new Resvg(iconSvg(name), {
+    fitTo: { mode: 'width', value: size },
+    font: { loadSystemFonts: false }, // no text in it, and loading them is slow
+  })
     .render()
     .asPng();
 

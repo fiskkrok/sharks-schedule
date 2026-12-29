@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "liljegren-alerts",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] },
+  "durable_objects": {
+    "bindings": [{ "name": "ALERTS", "class_name": "Alerts" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Alerts"] }],
+  "observability": { "enabled": true },
+}

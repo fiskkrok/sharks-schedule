@@ -18,11 +18,11 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener);
 };
 
-const installed =
+export const installed =
   window.matchMedia('(display-mode: standalone)').matches ||
   navigator.standalone === true;
 
-const apple =
+export const apple =
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   // iPads say they are Macs, but no Mac has a touch screen.
   (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);

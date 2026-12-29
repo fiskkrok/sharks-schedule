@@ -15,7 +15,7 @@ export default {
   locale: 'en-GB',
   switchTo: { code: 'sv', label: 'Svenska' },
 
-  tabs: { games: 'Games', season: 'Season', career: 'Career' },
+  tabs: { games: 'Games', season: 'Season', career: 'Career', news: 'News' },
   sections: 'Sections',
   loading: 'Loading games…',
   retry: 'Try again',
@@ -121,6 +121,7 @@ export default {
     shots: 'Shots',
     hits: 'Hits',
     blocked: 'Blocked shots',
+    blocksShort: 'Blocks',
     takeaways: 'Takeaways',
     giveaways: 'Giveaways',
     pim: 'Penalty minutes',
@@ -147,6 +148,8 @@ export default {
   teammatesFailed: "Teammate stats didn't load. Reload the page to try again.",
   averagePerGame: 'Average per game.',
   seasonTotals: 'Season totals, so players with more games have an edge.',
+  loadingBlocks: 'Adding up blocked shots from every game…',
+  blocksFailed: "Blocked shots didn't load. Choose them again to retry.",
   trackedTitle: 'Tracked on the ice',
   loadingTracking: 'Loading tracking data…',
   noTracking: 'The NHL has no tracking data for him this season yet.',
@@ -194,6 +197,17 @@ export default {
   playoffsSuffix: 'playoffs',
   beforeNhl: 'Sweden, juniors, the AHL and national teams',
 
+  // News
+  newsTitle: 'News',
+  clipsTitle: 'Clips',
+  postsTitle: 'What people are writing',
+  loadingNews: 'Loading news…',
+  newsFailed: "News didn't load. Reload the page to try again.",
+  noNews: 'No news about him right now.',
+  inOtherLanguage: 'in Swedish',
+  onBluesky: (name) => `${name} on Bluesky`,
+  searchX: 'See posts about him on X',
+
   // Calendar
   addToCalendar: 'Add to calendar',
   calendarTitle: 'Add his games to your calendar',
@@ -207,6 +221,80 @@ export default {
   copied: 'Address copied',
   calendarNote:
     'Google only lets you add it on a computer. For Outlook and others, copy the address and subscribe to it there.',
+
+  // Alerts on the phone. Each takes what happened and this text itself.
+  alert: {
+    welcome: () => ({
+      title: 'Alerts are on',
+      body: "You'll hear from here when something happens.",
+      tag: 'welcome',
+    }),
+    lineup: ({ playing, game }, text) => ({
+      title: playing ? 'Timothy is playing' : 'Timothy is not in the lineup',
+      body: `${game.us.name} ${text.opponent(game)}, ${text.time(game.start)}.`,
+      tag: `lineup-${game.id}`,
+    }),
+    points: ({ role, score, period, time, key, game }, text) => ({
+      title: role === 'goal' ? 'Goal by Timothy!' : 'Assist by Timothy!',
+      body: `${game.us.name} ${score[0]}–${score[1]} ${game.them.name}, ${text.periodName(period)}, ${time}.`,
+      tag: `points-${game.id}-${key}`,
+    }),
+    final: ({ game, score, ending, line }, text) => ({
+      title: text.outcome(game, score, ending),
+      body: text.hisNight(line),
+      tag: `final-${game.id}`,
+    }),
+    morning: ({ game, score, ending, line }, text, withScore) => ({
+      title: withScore
+        ? text.outcome(game, score, ending)
+        : `${game.us.name} ${text.opponent(game)}`,
+      body: text.hisNight(line),
+      tag: `final-${game.id}`,
+    }),
+    team: ({ name }) => ({
+      title: name
+        ? `Timothy joins the ${name}`
+        : 'Timothy has left his NHL team',
+      body: name
+        ? 'The app has already changed colours and schedule.'
+        : 'The app follows along when he gets a new one.',
+      tag: 'team',
+    }),
+  },
+  outcome: (game, [ours, theirs], ending) =>
+    `${game.us.name} ${ours > theirs ? 'beat' : 'lost to'} ${game.them.name} ${ours}–${theirs}${{ OT: ' in overtime', SO: ' after a shootout' }[ending] ?? ''}`,
+  hisNight(line) {
+    return line
+      ? `Timothy: ${this.points(line).toLowerCase()}, ${this.onIce(line.toi)}, ${this.blocks(line.blockedShots)}.`
+      : 'Timothy did not play.';
+  },
+  periodName({ number, periodType, maxRegulationPeriods = 3 }) {
+    if (periodType === 'SO') return this.shootout;
+    if (periodType === 'OT')
+      return this.overtime(number - maxRegulationPeriods);
+    return this.period(number);
+  },
+  alertsLink: 'Get alerts',
+  alertsLinkOn: 'Alerts are on',
+  alertsTitle: 'Alerts on this phone',
+  alertTypes: {
+    lineup: 'If he is in the lineup',
+    points: 'Goals and assists',
+    final: 'Final result',
+    team: 'A new team',
+  },
+  quiet: 'Quiet between 23:00 and 07:00',
+  quietNote:
+    "Then you get one message in the morning about the night's game instead.",
+  alertsTurnOn: 'Turn on alerts',
+  alertsSave: 'Save',
+  alertsTurnOff: 'Turn off alerts',
+  alertsWorking: 'One moment…',
+  alertsNeedInstall:
+    'On iPhone, alerts only work once the app is on your home screen. Add it, open it from there and come back here.',
+  alertsDenied:
+    "Notifications are blocked for this app. Allow them in your phone's settings and try again.",
+  alertsFailed: "That didn't work. Check your connection and try again.",
 
   // Home screen
   install: 'Put this on your home screen',

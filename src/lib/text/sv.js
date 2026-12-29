@@ -11,7 +11,12 @@ export default {
   locale: 'sv-SE',
   switchTo: { code: 'en', label: 'English' },
 
-  tabs: { games: 'Matcher', season: 'Säsongen', career: 'Karriären' },
+  tabs: {
+    games: 'Matcher',
+    season: 'Säsongen',
+    career: 'Karriären',
+    news: 'Nyheter',
+  },
   sections: 'Avdelningar',
   loading: 'Hämtar matcher…',
   retry: 'Försök igen',
@@ -126,6 +131,7 @@ export default {
     shots: 'Skott',
     hits: 'Tacklingar',
     blocked: 'Blockerade skott',
+    blocksShort: 'Block',
     takeaways: 'Puckerövringar',
     giveaways: 'Puckförluster',
     pim: 'Utvisningsminuter',
@@ -154,6 +160,9 @@ export default {
   averagePerGame: 'Snitt per match.',
   seasonTotals:
     'Totalt för säsongen, så spelare med fler matcher har en fördel.',
+  loadingBlocks: 'Räknar ihop blockerade skott från alla matcher…',
+  blocksFailed:
+    'Blockerade skott gick inte att hämta. Välj dem igen för att försöka på nytt.',
   trackedTitle: 'Uppmätt på isen',
   loadingTracking: 'Hämtar mätdata…',
   noTracking: 'NHL har inga mätdata för honom den här säsongen än.',
@@ -201,6 +210,18 @@ export default {
   playoffsSuffix: 'slutspel',
   beforeNhl: 'Sverige, juniorlag, AHL och landslag',
 
+  // News
+  newsTitle: 'Nyheter',
+  clipsTitle: 'Klipp',
+  postsTitle: 'Vad folk skriver',
+  loadingNews: 'Hämtar nyheter…',
+  newsFailed:
+    'Nyheterna gick inte att hämta. Ladda om sidan för att försöka igen.',
+  noNews: 'Inga nyheter om honom just nu.',
+  inOtherLanguage: 'på engelska',
+  onBluesky: (name) => `${name} på Bluesky`,
+  searchX: 'Se inlägg om honom på X',
+
   // Calendar
   addToCalendar: 'Lägg till i kalendern',
   calendarTitle: 'Lägg till hans matcher i din kalender',
@@ -214,6 +235,81 @@ export default {
   copied: 'Adressen är kopierad',
   calendarNote:
     'Google Kalender går bara att lägga till från en dator. För Outlook och andra kopierar du adressen och prenumererar på den där.',
+
+  // Alerts on the phone. Each takes what happened and this text itself.
+  alert: {
+    welcome: () => ({
+      title: 'Notiserna är på',
+      body: 'Du får en notis härifrån när något händer.',
+      tag: 'welcome',
+    }),
+    lineup: ({ playing, game }, text) => ({
+      title: playing
+        ? 'Timothy spelar'
+        : 'Timothy är inte med i laguppställningen',
+      body: `${game.us.name} ${text.opponent(game)}, ${text.time(game.start)}.`,
+      tag: `lineup-${game.id}`,
+    }),
+    points: ({ role, score, period, time, key, game }, text) => ({
+      title: role === 'goal' ? 'Mål av Timothy!' : 'Assist av Timothy!',
+      body: `${game.us.name} ${score[0]}–${score[1]} ${game.them.name}, ${text.periodName(period)}, ${time}.`,
+      tag: `points-${game.id}-${key}`,
+    }),
+    final: ({ game, score, ending, line }, text) => ({
+      title: text.outcome(game, score, ending),
+      body: text.hisNight(line),
+      tag: `final-${game.id}`,
+    }),
+    morning: ({ game, score, ending, line }, text, withScore) => ({
+      title: withScore
+        ? text.outcome(game, score, ending)
+        : `${game.us.name} ${text.opponent(game)}`,
+      body: text.hisNight(line),
+      tag: `final-${game.id}`,
+    }),
+    team: ({ name }) => ({
+      title: name
+        ? `Timothy är klar för ${name}`
+        : 'Timothy har lämnat sitt NHL-lag',
+      body: name
+        ? 'Appen har redan bytt färger och spelschema.'
+        : 'Appen följer med när han får ett nytt.',
+      tag: 'team',
+    }),
+  },
+  outcome: (game, [ours, theirs], ending) =>
+    `${game.us.name} ${ours > theirs ? 'vann mot' : 'förlorade mot'} ${game.them.name} med ${ours}–${theirs}${{ OT: ' efter förlängning', SO: ' efter straffar' }[ending] ?? ''}`,
+  hisNight(line) {
+    return line
+      ? `Timothy: ${this.points(line).toLowerCase()}, ${this.onIce(line.toi)}, ${this.blocks(line.blockedShots)}.`
+      : 'Timothy spelade inte.';
+  },
+  periodName({ number, periodType, maxRegulationPeriods = 3 }) {
+    if (periodType === 'SO') return this.shootout;
+    if (periodType === 'OT')
+      return this.overtime(number - maxRegulationPeriods);
+    return this.period(number);
+  },
+  alertsLink: 'Få notiser',
+  alertsLinkOn: 'Notiser är på',
+  alertsTitle: 'Notiser på den här telefonen',
+  alertTypes: {
+    lineup: 'Om han är med i laguppställningen',
+    points: 'Mål och assist',
+    final: 'Slutresultat',
+    team: 'Nytt lag',
+  },
+  quiet: 'Tyst mellan 23:00 och 07:00',
+  quietNote: 'Då får du i stället en notis på morgonen om nattens match.',
+  alertsTurnOn: 'Slå på notiser',
+  alertsSave: 'Spara',
+  alertsTurnOff: 'Stäng av notiser',
+  alertsWorking: 'Ett ögonblick…',
+  alertsNeedInstall:
+    'På iPhone fungerar notiser först när appen ligger på hemskärmen. Lägg till den, öppna den därifrån och kom tillbaka hit.',
+  alertsDenied:
+    'Notiser är blockerade för appen. Tillåt dem i telefonens inställningar och försök igen.',
+  alertsFailed: 'Det gick inte. Kontrollera uppkopplingen och försök igen.',
 
   // Home screen
   install: 'Lägg appen på hemskärmen',

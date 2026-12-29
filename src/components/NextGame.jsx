@@ -5,12 +5,6 @@ import TeamLogo from './TeamLogo';
 
 const HEADLINE = 'font-display text-6xl leading-[0.95] font-extrabold';
 
-const periodName = (text, { number, periodType, maxRegulationPeriods = 3 }) => {
-  if (periodType === 'SO') return text.shootout;
-  if (periodType === 'OT') return text.overtime(number - maxRegulationPeriods);
-  return text.period(number);
-};
-
 function Live({ live, playerId, firstName, mode }) {
   const text = useText();
   const { game, boxscore } = live;
@@ -19,7 +13,7 @@ function Live({ live, playerId, firstName, mode }) {
     : [boxscore.awayTeam, boxscore.homeTeam];
   const line = findLine(boxscore, playerId);
   const { clock, periodDescriptor } = boxscore;
-  const period = periodName(text, periodDescriptor);
+  const period = text.periodName(periodDescriptor);
 
   return (
     <section aria-live="polite" className="px-5 pt-7 pb-6">
@@ -103,10 +97,16 @@ export default function NextGame({
               <span className="block text-lg leading-snug font-semibold">
                 {text.opponentLine(next)}
               </span>
-              <span className="block text-muted">
-                {next.timeKnown && `${text.countdown(next.start, now)}. `}
-                {chance !== null && text.winChance(text.percent(chance))}
-              </span>
+              {next.timeKnown && (
+                <span className="block text-muted">
+                  {text.countdown(next.start, now)}
+                </span>
+              )}
+              {chance !== null && (
+                <span className="block text-muted">
+                  {text.winChance(text.percent(chance))}
+                </span>
+              )}
             </span>
           </button>
         </>

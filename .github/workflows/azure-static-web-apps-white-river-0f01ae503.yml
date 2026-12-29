@@ -30,6 +30,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm run build:api
 
       # The Azure app only accepts deployments that prove they come from this
       # repository. Without this token it answers "No matching Static Web App
@@ -51,6 +52,8 @@ jobs:
           app_location: 'dist'
           output_location: ''
           skip_app_build: true
+          api_location: 'build/api'
+          skip_api_build: true
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'

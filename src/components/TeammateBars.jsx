@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAsync } from '../hooks/useAsync';
-import { api } from '../lib/api';
+import { api } from '../api';
 import { clock } from '../lib/format';
 
 const METRICS = [

@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
+import { api } from './api';
+import CalendarDialog from './components/CalendarDialog';
 import CareerView from './components/CareerView';
 import GameDialog from './components/GameDialog';
 import GameList from './components/GameList';
 import NextGame from './components/NextGame';
 import SeasonView from './components/SeasonView';
 import Sweater from './components/Sweater';
-import { PLAYER_ID } from './config';
+import { LATEST_START, PLAYER_ID } from './config';
 import { useAsync } from './hooks/useAsync';
 import { useLiveGame } from './hooks/useLiveGame';
 import { useMode } from './hooks/useMode';
 import { useNow } from './hooks/useNow';
+import { startsBefore } from './lib/format';
 import { loadPlayer } from './lib/loadPlayer';
 import { readStore, writeStore } from './lib/store';
 import { applyTheme } from './lib/theme';
 
 const TABS = ['Games', 'Season', 'Career'];
+const loadApp = (id) => loadPlayer(api, id);
 const STALE_MS = 10 * 60 * 1000;
 
 const tabFromHash = () =>
@@ -46,7 +50,7 @@ function useRefreshOnReturn(data, reload) {
 }
 
 export default function App() {
-  const { data, error, reload } = useAsync(loadPlayer, PLAYER_ID);
+  const { data, error, reload } = useAsync(loadApp, PLAYER_ID);
   const [mode, toggleMode] = useMode();
   const [open, setOpen] = useState(null);
   const now = useNow();
@@ -134,6 +138,8 @@ export default function App() {
 }
 
 function Content({ season, live, now, mode, tab, onOpen }) {
+  const [earlyOnly, setEarlyOnly] = useState(() => readStore('early') ?? false);
+  const [calendar, setCalendar] = useState(false);
   const { player, team, games, standings } = season;
   const firstName = player.firstName.default;
   const results = games.filter((game) => game.state === 'final').reverse();
@@ -143,6 +149,17 @@ function Content({ season, live, now, mode, tab, onOpen }) {
   const next = ahead.find(
     (game) => game.state === 'upcoming' && new Date(game.start) > now
   );
+
+  const early = ahead.filter(
+    (game) => game.timeKnown && startsBefore(game.start, LATEST_START)
+  );
+  // Where every game is at a decent hour there is nothing to filter.
+  const canFilter = early.length < ahead.length;
+  const filtered = canFilter && earlyOnly;
+  const toggleEarly = (event) => {
+    setEarlyOnly(event.target.checked);
+    writeStore('early', event.target.checked);
+  };
 
   return (
     <>
@@ -184,12 +201,42 @@ function Content({ season, live, now, mode, tab, onOpen }) {
         <>
           <GameList
             title="Coming up"
-            games={ahead}
+            games={filtered ? early : ahead}
             currentTeam={team}
             mode={mode}
-            empty="Nothing on the schedule right now."
+            empty={
+              filtered
+                ? `No games before ${LATEST_START}:00 on the schedule.`
+                : 'Nothing on the schedule right now.'
+            }
             onOpen={onOpen}
-          />
+            action={
+              <button
+                type="button"
+                onClick={() => setCalendar(true)}
+                className="min-h-11 font-semibold text-accent underline underline-offset-4"
+              >
+                Add to calendar
+              </button>
+            }
+          >
+            {canFilter && (
+              <label className="mx-5 flex min-h-11 items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={earlyOnly}
+                  onChange={toggleEarly}
+                  className="size-5 accent-accent"
+                />
+                <span>
+                  Only games before {LATEST_START}:00{' '}
+                  <span className="text-muted">
+                    ({early.length} of {ahead.length})
+                  </span>
+                </span>
+              </label>
+            )}
+          </GameList>
           <GameList
             title="Results"
             games={results}
@@ -212,6 +259,13 @@ function Content({ season, live, now, mode, tab, onOpen }) {
       )}
       {tab === 'Career' && (
         <CareerView player={player} team={team} mode={mode} />
+      )}
+      {calendar && (
+        <CalendarDialog
+          earlyOnly={filtered}
+          canFilter={canFilter}
+          onClose={() => setCalendar(false)}
+        />
       )}
     </>
   );

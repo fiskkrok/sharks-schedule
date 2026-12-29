@@ -1,5 +1,5 @@
 import { useAsync } from '../hooks/useAsync';
-import { api } from '../lib/api';
+import { api } from '../api';
 
 const kmh = (value) => `${value.toFixed(1)} km/h`;
 

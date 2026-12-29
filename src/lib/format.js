@@ -53,6 +53,12 @@ export function spokenDay(iso, now = new Date(), timeZone) {
   return formatDay(iso, timeZone);
 }
 
+/** Starts in the day or evening, before `hour`. After midnight is late. */
+export function startsBefore(iso, hour, timeZone) {
+  const start = Number(formatTime(iso, timeZone).slice(0, 2));
+  return start >= 6 && start < hour;
+}
+
 export function countdown(iso, now = new Date()) {
   const minutes = Math.round((new Date(iso) - now) / 60_000);
   if (minutes < 1) return 'Starting now';

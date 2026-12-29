@@ -86,6 +86,8 @@ export default function GameList({
   currentTeam,
   mode,
   empty,
+  action,
+  children,
   onOpen,
 }) {
   const [all, setAll] = useState(false);
@@ -94,7 +96,11 @@ export default function GameList({
 
   return (
     <section className="pt-7">
-      <h2 className="px-5 font-display text-3xl font-bold">{title}</h2>
+      <div className="flex items-center justify-between gap-4 px-5">
+        <h2 className="font-display text-3xl font-bold">{title}</h2>
+        {action}
+      </div>
+      {children}
       {games.length === 0 && <p className="px-5 pt-1 text-muted">{empty}</p>}
       {months.map(([month, rows]) => (
         <div key={month}>

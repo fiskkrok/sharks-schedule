@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../lib/api';
+import { api } from '../api';
 import { isLive } from '../lib/season';
 
 const POLL_MS = 60_000; // the proxy caches for a minute, so faster is pointless

@@ -6,6 +6,7 @@ import {
   ordinal,
   signed,
   spokenDay,
+  startsBefore,
 } from './format';
 
 const SE = 'Europe/Stockholm';
@@ -47,4 +48,12 @@ it('formats numbers', () => {
     '22nd',
   ]);
   expect(clock(16.995)).toBe('17:00');
+});
+
+it('knows which games are early enough', () => {
+  const early = (iso) => startsBefore(iso, 23, SE);
+  expect(early('2026-12-30T21:00:00Z')).toBe(true); // 22:00
+  expect(early('2026-12-30T21:59:00Z')).toBe(true); // 22:59
+  expect(early('2026-12-30T22:00:00Z')).toBe(false); // 23:00
+  expect(early('2026-12-31T00:00:00Z')).toBe(false); // 01:00
 });

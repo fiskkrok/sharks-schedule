@@ -16,22 +16,22 @@ npm run lint
 npm run build
 ```
 
-`npm run preview` serves the production build. Build it with
-`VITE_API_URL=/api npm run build` first, because the proxy below only accepts
-requests from the live site.
+`npm run preview` serves the production build. The calendar feed only runs on
+Azure; its logic is covered by the tests.
 
 ## Where the data comes from
 
 All of it is from the NHL's public web API (`api-web.nhle.com`), which browsers
-can't call directly because it sends no CORS headers.
+can't call directly because it sends no CORS headers. The site has its own small
+API in `api/`, hosted as Azure Static Web Apps managed functions:
 
-- In development, Vite forwards `/api/*` to the NHL (`vite.config.js`).
-- In production, a Cloudflare worker does the same. Its address is in
-  `src/config.js`; set `VITE_API_URL` at build time to use another one. The
-  worker only allows the live site's origin, so Azure's pull request previews
-  load but show no data.
+- `/api/nhl/*` forwards the handful of NHL requests the app needs. In
+  development Vite does this instead (`vite.config.js`).
+- `/api/calendar.ics` is the calendar feed. Add `?before=23&tz=Europe/Stockholm`
+  for only the games that start before 23:00 there.
 
-The API is undocumented and can change without notice.
+`npm run build:api` bundles it, with the code it shares with the app, into
+`build/api`. The NHL API is undocumented and can change without notice.
 
 ## How it fits together
 
@@ -44,6 +44,8 @@ The API is undocumented and can change without notice.
 | `src/lib/theme.js`         | Turns those into a readable light and dark theme      |
 | `src/lib/winEstimate.js`   | The win chance, and how it was checked                |
 | `src/hooks/useLiveGame.js` | Polls the boxscore while a game is on                 |
+| `src/lib/calendar.js`      | Writes the calendar feed                              |
+| `api/`                     | The proxy and the calendar feed                       |
 
 A new or renamed team gets a neutral grey theme until it is added to
 `teams.js`.

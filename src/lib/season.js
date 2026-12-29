@@ -52,6 +52,7 @@ function toGame(raw, team, line) {
     id: raw.id,
     type: raw.gameType, // 1 preseason, 2 regular season, 3 playoffs
     start: raw.startTimeUTC,
+    date: raw.gameDate, // the day in North America, for games with no time yet
     timeKnown: raw.gameScheduleState !== 'TBD',
     state,
     team,

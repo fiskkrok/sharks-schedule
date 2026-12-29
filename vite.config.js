@@ -3,14 +3,13 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 // The NHL API sends no CORS headers, so the browser can't call it directly.
-// Locally Vite forwards /api; in production the Cloudflare worker does the
-// same job (see src/config.js). Both map /api/<path> to /v1/<path>.
+// On the site, api/ forwards the requests; locally Vite does the same.
 const proxy = {
-  '/api': {
+  '/api/nhl': {
     target: 'https://api-web.nhle.com',
     changeOrigin: true,
     followRedirects: true, // the /now endpoints answer with a 307
-    rewrite: (path) => path.replace(/^\/api/, '/v1'),
+    rewrite: (path) => path.replace(/^\/api\/nhl/, '/v1'),
   },
 };
 

@@ -19,6 +19,7 @@ import { applyTheme } from './lib/theme';
 
 const TABS = ['Games', 'Season', 'Career'];
 const loadApp = (id) => loadPlayer(api, id);
+const SAVED = 'season-v1'; // change the number when the shape of the data does
 const STALE_MS = 10 * 60 * 1000;
 
 const tabFromHash = () =>
@@ -50,14 +51,21 @@ function useRefreshOnReturn(data, reload) {
 }
 
 export default function App() {
-  const { data, error, reload } = useAsync(loadApp, PLAYER_ID);
+  const { data: fresh, error, reload } = useAsync(loadApp, PLAYER_ID);
+  // Last visit's schedule shows at once and is replaced when the new one lands.
+  const [saved] = useState(() => readStore(SAVED));
+  const data = fresh ?? saved;
   const [mode, toggleMode] = useMode();
   const [open, setOpen] = useState(null);
   const now = useNow();
   const tab = useTab();
   const games = data?.games ?? [];
   const live = useLiveGame(games, now, reload);
-  useRefreshOnReturn(data, reload);
+  useRefreshOnReturn(fresh, reload);
+
+  useEffect(() => {
+    if (fresh) writeStore(SAVED, fresh);
+  }, [fresh]);
 
   const player = data?.player;
   const sweater = player
@@ -94,6 +102,18 @@ export default function App() {
         onToggleMode={toggleMode}
       />
       <main className="mx-auto w-full max-w-2xl pb-16">
+        {data && error && (
+          <p role="status" className="border-b border-line px-5 py-3">
+            Couldn&apos;t refresh, so this is the last saved schedule.{' '}
+            <button
+              type="button"
+              onClick={reload}
+              className="font-semibold text-accent underline underline-offset-4"
+            >
+              Try again
+            </button>
+          </p>
+        )}
         {data ? (
           <Content
             season={data}

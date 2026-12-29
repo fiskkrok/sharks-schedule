@@ -1,4 +1,4 @@
-import { teamColours } from './teams';
+import { assetName, teamColours } from './teams';
 
 // --- colour maths (OKLCH, so lightening a navy keeps it a navy) -----------
 
@@ -115,10 +115,12 @@ export function applyTheme({ team, number, mode }) {
   }
   root.dataset.mode = mode;
   root.style.colorScheme = mode;
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme.body);
-  document
-    .querySelector('link[rel="icon"]')
-    ?.setAttribute('href', favicon(theme, number));
+  const link = (selector, name, value) =>
+    document.querySelector(selector)?.setAttribute(name, value);
+  link('meta[name="theme-color"]', 'content', theme.body);
+  link('link[rel="icon"]', 'href', favicon(theme, number));
+  // What the phone uses when the app is added to the home screen.
+  const file = assetName(team);
+  link('link[rel="apple-touch-icon"]', 'href', `/icons/${file}-180.png`);
+  link('link[rel="manifest"]', 'href', `/manifests/${file}.webmanifest`);
 }

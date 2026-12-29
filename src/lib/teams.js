@@ -82,3 +82,46 @@ export const NO_TEAM = team('#3a4048', WHITE, '#3a4048', [
 ]);
 
 export const teamColours = (abbrev) => TEAMS[abbrev] ?? NO_TEAM;
+
+/** Name used in the icon and manifest files made at build time. */
+export const assetName = (abbrev) => (TEAMS[abbrev] ? abbrev : 'none');
+
+// The API names teams in season totals but gives no abbreviation there.
+const ABBREVIATIONS = {
+  'Anaheim Ducks': 'ANA',
+  'Boston Bruins': 'BOS',
+  'Buffalo Sabres': 'BUF',
+  'Calgary Flames': 'CGY',
+  'Carolina Hurricanes': 'CAR',
+  'Chicago Blackhawks': 'CHI',
+  'Colorado Avalanche': 'COL',
+  'Columbus Blue Jackets': 'CBJ',
+  'Dallas Stars': 'DAL',
+  'Detroit Red Wings': 'DET',
+  'Edmonton Oilers': 'EDM',
+  'Florida Panthers': 'FLA',
+  'Los Angeles Kings': 'LAK',
+  'Minnesota Wild': 'MIN',
+  'Montréal Canadiens': 'MTL',
+  'Nashville Predators': 'NSH',
+  'New Jersey Devils': 'NJD',
+  'New York Islanders': 'NYI',
+  'New York Rangers': 'NYR',
+  'Ottawa Senators': 'OTT',
+  'Philadelphia Flyers': 'PHI',
+  'Pittsburgh Penguins': 'PIT',
+  'San Jose Sharks': 'SJS',
+  'Seattle Kraken': 'SEA',
+  'St. Louis Blues': 'STL',
+  'Tampa Bay Lightning': 'TBL',
+  'Toronto Maple Leafs': 'TOR',
+  'Utah Mammoth': 'UTA',
+  'Vancouver Canucks': 'VAN',
+  'Vegas Golden Knights': 'VGK',
+  'Washington Capitals': 'WSH',
+  'Winnipeg Jets': 'WPG',
+};
+
+export const TEAM_NAMES = Object.keys(ABBREVIATIONS);
+
+export const teamAbbreviation = (name) => ABBREVIATIONS[name] ?? null;

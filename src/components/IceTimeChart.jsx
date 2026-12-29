@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { clock, formatDay, minutes, pointsSummary } from '../lib/format';
+import { clock, minutes } from '../lib/format';
+import { useText } from '../text';
 
 const HEIGHT = 168;
 
 /** One column per team game this season. Missed games leave a gap. */
 export default function IceTimeChart({ games }) {
+  const text = useText();
   const [active, setActive] = useState(null);
 
   const played = games.filter((game) => game.line);
@@ -36,18 +38,16 @@ export default function IceTimeChart({ games }) {
       <p className="min-h-13" aria-live="polite">
         {game ? (
           <>
-            <strong>{game.line ? game.line.toi : 'Did not play'}</strong>{' '}
-            {game.home ? 'vs' : 'at'} {game.them.name}, {formatDay(game.start)}
+            <strong>{game.line ? game.line.toi : text.didNotPlay}</strong>{' '}
+            {text.opponentShort(game)}, {text.day(game.start)}
             {game.line && (
-              <span className="block text-muted">
-                {pointsSummary(game.line)}
-              </span>
+              <span className="block text-muted">{text.points(game.line)}</span>
             )}
           </>
         ) : (
           <>
-            <strong>{clock(average)}</strong> on average
-            <span className="block text-muted">Tap a game for its details</span>
+            <strong>{clock(average)}</strong> {text.onAverage}
+            <span className="block text-muted">{text.tapAGame}</span>
           </>
         )}
       </p>
@@ -55,14 +55,14 @@ export default function IceTimeChart({ games }) {
         <div
           role="slider"
           tabIndex={0}
-          aria-label="Ice time per game"
+          aria-label={text.iceTimeTitle}
           aria-valuemin={1}
           aria-valuemax={games.length}
           aria-valuenow={(active ?? games.length - 1) + 1}
           aria-valuetext={
             game
-              ? `${game.them.name}, ${formatDay(game.start)}: ${game.line?.toi ?? 'did not play'}`
-              : `Average ${clock(average)}`
+              ? `${game.them.name}, ${text.day(game.start)}: ${game.line?.toi ?? text.didNotPlay}`
+              : text.averageLabel(clock(average))
           }
           onPointerDown={pick}
           onPointerMove={pick}
@@ -131,8 +131,7 @@ export default function IceTimeChart({ games }) {
         </div>
       </div>
       <figcaption className="mt-2 text-[0.9375rem] text-muted">
-        Dots mark games with a point. A gap is a game he missed. The dashed line
-        is his average.
+        {text.chartNote}
       </figcaption>
     </figure>
   );

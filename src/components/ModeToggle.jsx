@@ -1,10 +1,13 @@
+import { useText } from '../text';
+
 export default function ModeToggle({ mode, onToggle }) {
+  const text = useText();
   const next = mode === 'dark' ? 'light' : 'dark';
   return (
     <button
       type="button"
       onClick={onToggle}
-      aria-label={`Switch to ${next} mode`}
+      aria-label={text.modeLabel[next]}
       className="absolute top-[max(0.5rem,env(safe-area-inset-top))] right-2 grid size-11 place-items-center focus-visible:outline-current"
     >
       <svg

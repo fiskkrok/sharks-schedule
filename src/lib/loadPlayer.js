@@ -1,11 +1,10 @@
-import { api } from './api';
 import { buildSeason, findLine, stints } from './season';
 
 const REGULAR = 2;
 const PLAYOFFS = 3;
 const RECENT_MS = 3 * 24 * 60 * 60 * 1000;
 
-const loadLog = async (id, season) => {
+const loadLog = async (api, id, season) => {
   // A season he hasn't played in yet answers with an error, not an empty list.
   const logs = await Promise.all(
     [REGULAR, PLAYOFFS].map((type) =>
@@ -19,7 +18,7 @@ const loadLog = async (id, season) => {
  * The game log trails the final whistle by a few hours. For a recent game with
  * no line, the boxscore settles whether he sat out or the log is just late.
  */
-const settleRecentGames = (games, playerId, now = Date.now()) =>
+const settleRecentGames = (api, games, playerId, now = Date.now()) =>
   Promise.all(
     games.map(async (game) => {
       if (game.state !== 'final') return game;
@@ -36,20 +35,15 @@ const settleRecentGames = (games, playerId, now = Date.now()) =>
     })
   );
 
-/** Everything the app shows, starting from nothing but a player id. */
-export async function loadPlayer(id) {
+/** Who he is, who he plays for and every game this season. */
+export async function loadGames(api, id) {
   const player = await api.player(id);
   const team = player.currentTeamAbbrev ?? null;
-  if (!team) {
-    return { player, team, seasonId: null, games: [], log: [], standings: {} };
-  }
+  if (!team) return { player, team, seasonId: null, games: [] };
 
-  const [schedule, table] = await Promise.all([
-    api.schedule(team),
-    api.standings().catch(() => null), // only the win estimate needs it
-  ]);
+  const schedule = await api.schedule(team);
   const seasonId = schedule.currentSeason;
-  const log = await loadLog(id, seasonId);
+  const log = await loadLog(api, id, seasonId);
 
   const formerTeams = new Set(stints(log, team).map((run) => run.team));
   formerTeams.delete(team);
@@ -59,13 +53,25 @@ export async function loadPlayer(id) {
       schedules[abbrev] = (await api.schedule(abbrev, seasonId)).games;
     })
   );
+  return {
+    player,
+    team,
+    seasonId,
+    games: buildSeason({ schedules, log, currentTeam: team }),
+  };
+}
 
-  const games = await settleRecentGames(
-    buildSeason({ schedules, log, currentTeam: team }),
-    id
-  );
-  const standings = Object.fromEntries(
-    (table?.standings ?? []).map((row) => [row.teamAbbrev.default, row])
-  );
-  return { player, team, seasonId, games, log, standings };
+/** Everything the app shows, starting from nothing but a player id. */
+export async function loadPlayer(api, id) {
+  const [season, table] = await Promise.all([
+    loadGames(api, id),
+    api.standings().catch(() => null), // only the win estimate needs it
+  ]);
+  return {
+    ...season,
+    games: await settleRecentGames(api, season.games, id),
+    standings: Object.fromEntries(
+      (table?.standings ?? []).map((row) => [row.teamAbbrev.default, row])
+    ),
+  };
 }

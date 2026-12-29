@@ -40,3 +40,6 @@ nhl-api-proxy/nhl-api-proxy/wrangler.toml
 nhl-api-proxy/nhl-api-proxy/src/index.js
 nhl-api-proxy/nhl-api-proxy/test/index.spec.js
 nhl-api-proxy/nhl-api-proxy/.gitignore
+
+# Built api
+build

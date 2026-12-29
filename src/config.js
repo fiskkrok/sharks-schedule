@@ -2,7 +2,13 @@
 // schedule are all derived from this id.
 export const PLAYER_ID = 8480043; // Timothy Liljegren
 
-const WORKER = 'https://nhl-api-proxy.symc6ztyp5.workers.dev/api';
+// The proxy in api/, on this same site.
+export const API_BASE = '/api/nhl';
 
-export const API_BASE =
-  import.meta.env?.VITE_API_URL ?? (import.meta.env?.DEV ? '/api' : WORKER);
+// The worker in alerts/. Without an answer from it the app hides alerts.
+export const ALERTS_URL =
+  import.meta.env?.VITE_ALERTS_URL ??
+  'https://liljegren-alerts.symc6ztyp5.workers.dev';
+
+// "Early" games start before this hour, local time.
+export const LATEST_START = 23;

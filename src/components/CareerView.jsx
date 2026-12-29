@@ -1,7 +1,8 @@
 import { careerRows, gamesByTeam, nextMilestones } from '../lib/career';
-import { ordinal, signed } from '../lib/format';
+import { signed } from '../lib/format';
 import { TEAMS, teamColours } from '../lib/teams';
 import { buildTheme, legibleOn } from '../lib/theme';
+import { useText } from '../text';
 
 const Section = ({ title, children }) => (
   <section className="px-5 pt-9">
@@ -11,6 +12,7 @@ const Section = ({ title, children }) => (
 );
 
 function Milestones({ totals }) {
+  const text = useText();
   return (
     <ul>
       {nextMilestones(totals).map((item) => (
@@ -19,9 +21,9 @@ function Milestones({ totals }) {
           className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t border-line py-3"
         >
           <span className="font-semibold">
-            {item.target} NHL {item.unit}
+            {text.milestone[item.key](item.target)}
           </span>
-          <span>{item.leftLabel}</span>
+          <span>{text.left[item.key](item.left)}</span>
           <span
             aria-hidden="true"
             className="col-span-2 mt-2 block h-1.5 bg-line"
@@ -38,6 +40,7 @@ function Milestones({ totals }) {
 }
 
 function TeamStrip({ seasonTotals, currentTeam, mode }) {
+  const text = useText();
   const teams = gamesByTeam(seasonTotals);
   const { page } = buildTheme(currentTeam, mode);
   const colour = (abbrev) => legibleOn(page, teamColours(abbrev).accent, 3);
@@ -60,7 +63,7 @@ function TeamStrip({ seasonTotals, currentTeam, mode }) {
               style={{ background: colour(team.abbrev) }}
             />
             <span className="flex-1">{team.name}</span>
-            <span className="tabular-nums">{team.games} games</span>
+            <span className="tabular-nums">{text.games(team.games)}</span>
           </li>
         ))}
       </ul>
@@ -75,21 +78,16 @@ const Cell = ({ children, className = '' }) => (
 );
 
 function SeasonTable({ rows, league = false }) {
+  const text = useText();
   return (
     <div className="-mx-5 overflow-x-auto px-5">
       <table className="w-full">
         <thead>
           <tr className="text-muted">
             <th scope="col" className="py-2 text-left font-normal">
-              Season
+              {text.seasonColumn}
             </th>
-            {[
-              ['GP', 'Games played'],
-              ['G', 'Goals'],
-              ['A', 'Assists'],
-              ['P', 'Points'],
-              ['+/−', 'Plus/minus'],
-            ].map(([short, long]) => (
+            {Object.entries(text.columns).map(([short, long]) => (
               <th
                 key={short}
                 scope="col"
@@ -112,7 +110,7 @@ function SeasonTable({ rows, league = false }) {
                 <span className="text-[0.9375rem] text-muted">
                   {row.season}
                   {league ? ` ${row.league}` : ''}
-                  {row.playoffs ? ' playoffs' : ''}
+                  {row.playoffs ? ` ${text.playoffsSuffix}` : ''}
                 </span>
               </th>
               <Cell>{row.games}</Cell>
@@ -131,6 +129,7 @@ function SeasonTable({ rows, league = false }) {
 }
 
 export default function CareerView({ player, team, mode }) {
+  const text = useText();
   const { nhl, other } = careerRows(player.seasonTotals);
   const totals = player.careerTotals.regularSeason;
   const draft = player.draftDetails;
@@ -143,10 +142,10 @@ export default function CareerView({ player, team, mode }) {
 
   return (
     <>
-      <Section title="Next milestones">
+      <Section title={text.milestonesTitle}>
         <Milestones totals={totals} />
       </Section>
-      <Section title={`${totals.gamesPlayed} NHL games`}>
+      <Section title={text.nhlGames(totals.gamesPlayed)}>
         <TeamStrip
           seasonTotals={player.seasonTotals}
           currentTeam={team}
@@ -154,18 +153,17 @@ export default function CareerView({ player, team, mode }) {
         />
         {draft && (
           <p className="mt-4 text-muted">
-            Drafted {ordinal(draft.overallPick)} overall in {draft.year} by the{' '}
-            {drafter}.
+            {text.drafted(draft.overallPick, draft.year, drafter)}
           </p>
         )}
       </Section>
-      <Section title="Season by season">
+      <Section title={text.seasonBySeason}>
         <SeasonTable rows={nhl} />
       </Section>
       <section className="px-5 pt-6">
         <details>
           <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-accent underline underline-offset-4">
-            Sweden, juniors, the AHL and national teams
+            {text.beforeNhl}
           </summary>
           <SeasonTable rows={other} league />
         </details>

@@ -9,11 +9,11 @@ it('lists the closest milestone first', () => {
     assists: 74,
     goals: 22,
   });
-  expect(next.map((m) => [m.target, m.unit, m.leftLabel])).toEqual([
-    [75, 'assists', '1 assist to go'],
-    [25, 'goals', '3 goals to go'],
-    [350, 'games', '7 games to go'],
-    [100, 'points', '4 points to go'],
+  expect(next.map((m) => [m.key, m.target, m.left])).toEqual([
+    ['assists', 75, 1],
+    ['goals', 25, 3],
+    ['gamesPlayed', 350, 7],
+    ['points', 100, 4],
   ]);
 });
 

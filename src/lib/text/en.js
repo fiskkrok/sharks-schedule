@@ -205,6 +205,7 @@ export default {
   newsFailed: "News didn't load. Reload the page to try again.",
   noNews: 'No news about him right now.',
   inOtherLanguage: 'in Swedish',
+  showMore: 'Show more',
   onBluesky: (name) => `${name} on Bluesky`,
   searchX: 'See posts about him on X',
 

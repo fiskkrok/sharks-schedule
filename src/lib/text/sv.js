@@ -219,6 +219,7 @@ export default {
     'Nyheterna gick inte att hämta. Ladda om sidan för att försöka igen.',
   noNews: 'Inga nyheter om honom just nu.',
   inOtherLanguage: 'på engelska',
+  showMore: 'Visa fler',
   onBluesky: (name) => `${name} på Bluesky`,
   searchX: 'Se inlägg om honom på X',
 

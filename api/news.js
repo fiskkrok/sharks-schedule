@@ -110,7 +110,7 @@ export function pickPosts(posts, now = Date.now()) {
       );
     })
     .map(({ uri, author, record }) => ({
-      text: record.text,
+      text: record.text.replace(/\n\s*\n/g, '\n'),
       author: author.displayName || author.handle,
       url: `https://bsky.app/profile/${author.handle}/post/${uri.split('/').at(-1)}`,
       date: record.createdAt,

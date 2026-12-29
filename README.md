@@ -28,7 +28,7 @@ API in `api/`, hosted as Azure Static Web Apps managed functions:
 - `/api/nhl/*` forwards the handful of NHL requests the app needs. In
   development Vite does this instead (`vite.config.js`).
 - `/api/calendar.ics` is the calendar feed. Add `?before=23&tz=Europe/Stockholm`
-  for only the games that start before 23:00 there.
+  for only the games that start before 23:00 there, and `lang=sv` for Swedish.
 
 `npm run build:api` bundles it, with the code it shares with the app, into
 `build/api`. The NHL API is undocumented and can change without notice.
@@ -46,6 +46,12 @@ API in `api/`, hosted as Azure Static Web Apps managed functions:
 | `src/hooks/useLiveGame.js` | Polls the boxscore while a game is on                 |
 | `src/lib/calendar.js`      | Writes the calendar feed                              |
 | `api/`                     | The proxy and the calendar feed                       |
+| `src/lib/text/`            | Every text, one file per language                     |
+| `tools/homeScreen.js`      | Icons and manifest per team, made at build time       |
+| `src/sw.js`                | Service worker, so the app opens offline              |
+
+The app is in English and Swedish and follows the phone's language. A test fails
+if a text exists in only one of them.
 
 A new or renamed team gets a neutral grey theme until it is added to
 `teams.js`.

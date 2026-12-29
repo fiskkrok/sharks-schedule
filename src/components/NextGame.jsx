@@ -1,61 +1,55 @@
-import {
-  countdown,
-  formatTime,
-  plural,
-  pointsSummary,
-  spokenDay,
-} from '../lib/format';
 import { findLine } from '../lib/season';
 import { winEstimate } from '../lib/winEstimate';
+import { useText } from '../text';
 import TeamLogo from './TeamLogo';
 
 const HEADLINE = 'font-display text-6xl leading-[0.95] font-extrabold';
 
-export const opponent = (game) =>
-  `${game.neutral || game.home ? 'vs' : 'at'} ${game.them.place} ${game.them.name}`;
-
-const periodName = ({ number, periodType, maxRegulationPeriods = 3 }) => {
-  if (periodType === 'SO') return 'Shootout';
-  if (periodType === 'OT') {
-    const overtime = number - maxRegulationPeriods;
-    return overtime > 1 ? `Overtime ${overtime}` : 'Overtime';
-  }
-  return ['1st period', '2nd period', '3rd period'][number - 1] ?? '';
+const periodName = (text, { number, periodType, maxRegulationPeriods = 3 }) => {
+  if (periodType === 'SO') return text.shootout;
+  if (periodType === 'OT') return text.overtime(number - maxRegulationPeriods);
+  return text.period(number);
 };
 
 function Live({ live, playerId, firstName, mode }) {
+  const text = useText();
   const { game, boxscore } = live;
   const [us, them] = game.home
     ? [boxscore.homeTeam, boxscore.awayTeam]
     : [boxscore.awayTeam, boxscore.homeTeam];
   const line = findLine(boxscore, playerId);
   const { clock, periodDescriptor } = boxscore;
-  const period = periodName(periodDescriptor);
+  const period = periodName(text, periodDescriptor);
 
   return (
     <section aria-live="polite" className="px-5 pt-7 pb-6">
       <p className="font-semibold text-accent">
-        Live, {period}
+        {text.live},{' '}
         {clock?.inIntermission
-          ? ' intermission'
-          : ` ${clock?.timeRemaining ?? ''}`}
+          ? text.intermission(period)
+          : `${period} ${clock?.timeRemaining ?? ''}`}
       </p>
       <p className="mt-1 flex items-center gap-4">
         <span className={`${HEADLINE} tabular-nums`}>
           {us.score ?? 0}–{them.score ?? 0}
         </span>
         <TeamLogo team={game.them} mode={mode} className="size-12" />
-        <span>{opponent(game)}</span>
+        <span>{text.opponentLine(game)}</span>
       </p>
       <p className="mt-3">
         {line ? (
           <>
-            <strong>{firstName}:</strong> {pointsSummary(line)}, {line.toi} on
-            the ice, {plural(line.sog, 'shot')}, {plural(line.hits, 'hit')},{' '}
-            {plural(line.blockedShots, 'block')}
+            <strong>{firstName}:</strong>{' '}
+            {[
+              text.points(line).toLowerCase(),
+              text.onIce(line.toi),
+              text.shots(line.sog),
+              text.hits(line.hits),
+              text.blocks(line.blockedShots),
+            ].join(', ')}
           </>
         ) : (
-          `${firstName} isn't in the lineup tonight.`
+          text.notInLineup(firstName)
         )}
       </p>
     </section>
@@ -73,6 +67,7 @@ export default function NextGame({
   mode,
   onOpen,
 }) {
+  const text = useText();
   if (live) {
     return (
       <Live live={live} playerId={playerId} firstName={firstName} mode={mode} />
@@ -93,9 +88,9 @@ export default function NextGame({
       {next ? (
         <>
           <h2 className={HEADLINE}>
-            {spokenDay(next.start, now)}{' '}
+            {text.spokenDay(next.start, now)}{' '}
             <span className="whitespace-nowrap">
-              {next.timeKnown ? formatTime(next.start) : 'time not set'}
+              {next.timeKnown ? text.time(next.start) : text.timeUnknown}
             </span>
           </h2>
           <button
@@ -106,22 +101,19 @@ export default function NextGame({
             <TeamLogo team={next.them} mode={mode} className="size-12" />
             <span>
               <span className="block text-lg leading-snug font-semibold">
-                {opponent(next)}
+                {text.opponentLine(next)}
               </span>
               <span className="block text-muted">
-                {next.timeKnown && `${countdown(next.start, now)}. `}
-                {chance !== null &&
-                  `Win chance about ${Math.round(chance * 100)}%`}
+                {next.timeKnown && `${text.countdown(next.start, now)}. `}
+                {chance !== null && text.winChance(text.percent(chance))}
               </span>
             </span>
           </button>
         </>
       ) : (
         <>
-          <h2 className={HEADLINE}>No games scheduled</h2>
-          <p className="mt-3 text-muted">
-            New games show up here as soon as the NHL publishes them.
-          </p>
+          <h2 className={HEADLINE}>{text.noneScheduled}</h2>
+          <p className="mt-3 text-muted">{text.noneScheduledBody}</p>
         </>
       )}
       {last && (
@@ -131,19 +123,22 @@ export default function NextGame({
           className="mt-5 block w-full border-t border-line pt-4 text-left"
         >
           <span className="font-semibold">
-            Last game: {last.result.toLowerCase()} {last.us.score}–
+            {text.lastGame(text.resultLong[last.result])} {last.us.score}–
             {last.them.score}
           </span>{' '}
-          {opponent(last)}.{' '}
-          <span className="text-muted">{lineSummary(last, firstName)}</span>
+          {text.opponent(last)}.{' '}
+          <span className="text-muted">
+            {lineSummary(text, last, firstName)}
+          </span>
         </button>
       )}
     </section>
   );
 }
 
-export function lineSummary(game, firstName) {
-  if (game.played === 'no') return `${firstName} did not play.`;
-  if (game.played === 'unknown') return `${firstName}'s stats aren't in yet.`;
-  return `${firstName}: ${pointsSummary(game.line).toLowerCase()}, ${game.line.toi} on the ice.`;
+function lineSummary(text, game, firstName) {
+  if (game.played === 'no') return `${text.heDidNotPlay(firstName)}.`;
+  if (game.played === 'unknown') return `${text.hisStatsPending(firstName)}.`;
+  const points = text.points(game.line).toLowerCase();
+  return `${firstName}: ${points}, ${text.onIce(game.line.toi)}.`;
 }

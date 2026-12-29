@@ -1,9 +1,9 @@
 import { useAsync } from '../hooks/useAsync';
 import { api } from '../api';
-import { formatDay, formatTime, signed } from '../lib/format';
+import { capital, signed } from '../lib/format';
 import { findLine } from '../lib/season';
 import { winEstimate } from '../lib/winEstimate';
-import { opponent } from './NextGame';
+import { useText } from '../text';
 import Sheet from './Sheet';
 import TeamLogo from './TeamLogo';
 
@@ -29,6 +29,7 @@ const record = (row) =>
   row ? `${row.wins}–${row.losses}–${row.otLosses}` : null;
 
 function Preview({ game, standings }) {
+  const text = useText();
   const us = standings[game.us.abbrev];
   const them = standings[game.them.abbrev];
   const chance = winEstimate({
@@ -41,28 +42,27 @@ function Preview({ game, standings }) {
     <>
       <Facts
         rows={[
-          ['Where', game.venue],
-          [`${game.us.name} record`, record(us)],
-          [`${game.them.name} record`, record(them)],
+          [text.venue, game.venue],
+          [text.record(game.us.name), record(us)],
+          [text.record(game.them.name), record(them)],
           [
-            `${game.us.name} goal difference`,
+            text.goalDifference(game.us.name),
             us && signed(us.goalDifferential),
           ],
           [
-            `${game.them.name} goal difference`,
+            text.goalDifference(game.them.name),
             them && signed(them.goalDifferential),
           ],
           [
-            'Win chance',
-            chance === null ? null : `About ${Math.round(chance * 100)}%`,
+            text.winChanceLabel,
+            chance === null ? null : text.about(text.percent(chance)),
           ],
-          ['North American TV', game.tv.join(', ')],
+          [text.tv, game.tv.join(', ')],
         ]}
       />
       {chance !== null && (
         <p className="border-t border-line pt-3 text-[0.9375rem] text-muted">
-          The win chance is a rough estimate from season goal difference and
-          home ice.
+          {text.winChanceNote}
         </p>
       )}
     </>
@@ -70,38 +70,34 @@ function Preview({ game, standings }) {
 }
 
 function Report({ game, playerId, firstName }) {
+  const text = useText();
   const { data, error } = useAsync(api.boxscore, game.id);
   const line = findLine(data, playerId);
 
   if (!data && !error)
-    return <p className="text-muted">Loading the boxscore…</p>;
+    return <p className="text-muted">{text.loadingBoxscore}</p>;
   if (error) {
-    return (
-      <p>
-        The boxscore didn&apos;t load. Close this and open the game again to
-        retry.
-      </p>
-    );
+    return <p>{text.boxscoreFailed}</p>;
   }
   return (
     <>
       <h3 className="pb-2 font-display text-2xl font-bold">
-        {line ? `${firstName}'s game` : `${firstName} did not play`}
+        {line ? text.hisGame(firstName) : text.heDidNotPlay(firstName)}
       </h3>
       {line && (
         <Facts
           rows={[
-            ['Ice time', line.toi],
-            ['Shifts', line.shifts],
-            ['Goals', line.goals],
-            ['Assists', line.assists],
-            ['Plus/minus', signed(line.plusMinus)],
-            ['Shots', line.sog],
-            ['Hits', line.hits],
-            ['Blocked shots', line.blockedShots],
-            ['Takeaways', line.takeaways],
-            ['Giveaways', line.giveaways],
-            ['Penalty minutes', line.pim],
+            [text.stat.toi, line.toi],
+            [text.stat.shifts, line.shifts],
+            [text.stat.goals, line.goals],
+            [text.stat.assists, line.assists],
+            [text.stat.plusMinus, signed(line.plusMinus)],
+            [text.stat.shots, line.sog],
+            [text.stat.hits, line.hits],
+            [text.stat.blocked, line.blockedShots],
+            [text.stat.takeaways, line.takeaways],
+            [text.stat.giveaways, line.giveaways],
+            [text.stat.pim, line.pim],
           ]}
         />
       )}
@@ -117,12 +113,13 @@ export default function GameDialog({
   mode,
   onClose,
 }) {
+  const text = useText();
   const final = game.state === 'final';
-  const day = formatDay(game.start);
+  const day = capital(text.day(game.start));
   return (
     <Sheet
-      title={`${game.us.name} ${opponent(game)}`}
-      above={game.timeKnown ? `${day}, ${formatTime(game.start)}` : day}
+      title={`${game.us.name} ${text.opponent(game)}`}
+      above={game.timeKnown ? `${day}, ${text.time(game.start)}` : day}
       onClose={onClose}
     >
       {final && (
@@ -133,9 +130,9 @@ export default function GameDialog({
           </span>
           <TeamLogo team={game.them} mode={mode} className="size-11" />
           <span className="text-muted">
-            {game.result}
-            {game.ending === 'SO' && ' after a shootout'}
-            {game.ending === 'OT' && game.result === 'Win' && ' in overtime'}
+            {game.ending
+              ? `${text.result[game.result === 'win' ? 'win' : 'loss']}${text.ending[game.ending]}`
+              : text.result[game.result]}
           </span>
         </p>
       )}
@@ -155,9 +152,7 @@ export default function GameDialog({
           rel="noreferrer"
           className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
         >
-          {game.recap
-            ? 'Watch the highlights on NHL.com'
-            : 'Game page on NHL.com'}
+          {game.recap ? text.highlights : text.gamePage}
         </a>
       )}
     </Sheet>

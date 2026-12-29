@@ -5,11 +5,17 @@ import { toCalendar } from './calendar';
 import fixture from './fixtures/season-2025-26.json';
 import { startsBefore } from './format';
 import { buildSeason } from './season';
+import { translate } from './translate';
 
 const SE = 'Europe/Stockholm';
 const games = buildSeason({ ...fixture, currentTeam: 'WSH' });
 const make = (options) =>
-  toCalendar({ name: 'Timothy Liljegren', games, ...options });
+  toCalendar({
+    name: 'Timothy Liljegren',
+    games,
+    text: translate('en'),
+    ...options,
+  });
 const unfold = (ics) => ics.replace(/\r\n /g, '');
 const count = (ics) => ics.split('BEGIN:VEVENT').length - 1;
 
@@ -78,6 +84,12 @@ describe('the calendar endpoint', () => {
     expect(status).toBeUndefined();
     expect(headers['Content-Type']).toContain('text/calendar');
     expect(count(body)).toBe(games.length);
+  });
+
+  it('answers in Swedish when asked', async () => {
+    const { body } = await ask('lang=sv');
+    expect(unfold(body)).toMatch(/SUMMARY:\S.* – /);
+    expect(unfold(body)).not.toMatch(/SUMMARY:.* (at|vs) /);
   });
 
   it('refuses nonsense', async () => {

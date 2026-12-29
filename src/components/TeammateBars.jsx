@@ -2,38 +2,24 @@ import { useState } from 'react';
 import { useAsync } from '../hooks/useAsync';
 import { api } from '../api';
 import { clock } from '../lib/format';
+import { useText } from '../text';
 
 const METRICS = [
-  {
-    key: 'toi',
-    label: 'Ice time',
-    of: (p) => p.avgTimeOnIcePerGame / 60,
-    show: clock,
-  },
-  { key: 'points', label: 'Points', of: (p) => p.points, show: String },
-  { key: 'shots', label: 'Shots', of: (p) => p.shots, show: String },
+  { key: 'toi', of: (p) => p.avgTimeOnIcePerGame / 60, show: clock },
+  { key: 'points', of: (p) => p.points, show: String },
+  { key: 'shots', of: (p) => p.shots, show: String },
 ];
 
-const group = (position) => (position === 'D' ? 'D' : 'F');
-
-export default function TeammateBars({
-  team,
-  teamName,
-  season,
-  playerId,
-  position,
-}) {
+export default function TeammateBars({ team, season, playerId, group }) {
+  const text = useText();
   const { data, error } = useAsync(api.clubStats, team, season);
   const [metric, setMetric] = useState(METRICS[0]);
 
-  if (error && !data)
-    return (
-      <p>Teammate stats didn&apos;t load. Reload the page to try again.</p>
-    );
-  if (!data) return <p className="text-muted">Loading teammates…</p>;
+  if (error && !data) return <p>{text.teammatesFailed}</p>;
+  if (!data) return <p className="text-muted">{text.loadingTeammates}</p>;
 
   const rows = data.skaters
-    .filter((p) => group(p.positionCode) === group(position))
+    .filter((p) => (p.positionCode === 'D' ? 'D' : 'F') === group)
     .map((p) => ({
       id: p.playerId,
       name: p.lastName.default,
@@ -45,11 +31,7 @@ export default function TeammateBars({
 
   return (
     <div>
-      <div
-        role="group"
-        aria-label={`Compare ${teamName} by`}
-        className="flex gap-5"
-      >
+      <div role="group" aria-label={text.compareBy} className="flex gap-5">
         {METRICS.map((item) => (
           <button
             key={item.key}
@@ -58,7 +40,7 @@ export default function TeammateBars({
             onClick={() => setMetric(item)}
             className="min-h-11 border-b-2 border-transparent text-muted aria-pressed:border-accent aria-pressed:font-semibold aria-pressed:text-ink"
           >
-            {item.label}
+            {text.stat[item.key]}
           </button>
         ))}
       </div>
@@ -85,9 +67,7 @@ export default function TeammateBars({
         })}
       </ol>
       <p className="mt-3 text-[0.9375rem] text-muted">
-        {metric.key === 'toi'
-          ? 'Average per game.'
-          : 'Season totals, so players with more games have an edge.'}
+        {metric.key === 'toi' ? text.averagePerGame : text.seasonTotals}
       </p>
     </div>
   );

@@ -1,26 +1,15 @@
-const STEPS = [
-  { key: 'gamesPlayed', one: 'game', many: 'games', step: 50 },
-  { key: 'points', one: 'point', many: 'points', step: 25 },
-  { key: 'assists', one: 'assist', many: 'assists', step: 25 },
-  { key: 'goals', one: 'goal', many: 'goals', step: 25 },
-];
+const STEPS = { gamesPlayed: 50, points: 25, assists: 25, goals: 25 };
 
 /** Next round number in each career total, closest to done first. */
 export function nextMilestones(totals) {
-  return STEPS.map(({ key, one, many, step }) => {
-    const now = totals[key] ?? 0;
-    const target = (Math.floor(now / step) + 1) * step;
-    const left = target - now;
-    return {
-      key,
-      now,
-      target,
-      left,
-      unit: many,
-      leftLabel: `${left} ${left === 1 ? one : many} to go`,
-      progress: 1 - left / step,
-    };
-  }).sort((a, b) => b.progress - a.progress);
+  return Object.entries(STEPS)
+    .map(([key, step]) => {
+      const now = totals[key] ?? 0;
+      const target = (Math.floor(now / step) + 1) * step;
+      const left = target - now;
+      return { key, target, left, progress: 1 - left / step };
+    })
+    .sort((a, b) => b.progress - a.progress);
 }
 
 const seasonLabel = (season) => {

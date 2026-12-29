@@ -82,3 +82,6 @@ export const NO_TEAM = team('#3a4048', WHITE, '#3a4048', [
 ]);
 
 export const teamColours = (abbrev) => TEAMS[abbrev] ?? NO_TEAM;
+
+/** Name used in the icon and manifest files made at build time. */
+export const assetName = (abbrev) => (TEAMS[abbrev] ? abbrev : 'none');

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { useText } from '../text';
 
 /** A modal that slides up on phones. Closes on the button, Esc or outside. */
 export default function Sheet({ title, above, onClose, children }) {
+  const text = useText();
   const ref = useRef(null);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export default function Sheet({ title, above, onClose, children }) {
           <button
             type="button"
             onClick={() => ref.current.close()}
-            aria-label="Close"
+            aria-label={text.close}
             className="-mt-2 -mr-2 grid size-11 shrink-0 place-items-center text-muted"
           >
             <svg

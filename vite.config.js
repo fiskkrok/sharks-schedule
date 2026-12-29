@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { homeScreen } from './tools/homeScreen.js';
 
 // The NHL API sends no CORS headers, so the browser can't call it directly.
 // On the site, api/ forwards the requests; locally Vite does the same.
@@ -14,7 +15,7 @@ const proxy = {
 };
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), homeScreen()],
   server: { proxy },
   preview: { proxy },
 });

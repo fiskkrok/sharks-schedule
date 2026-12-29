@@ -2,6 +2,7 @@ import { PLAYER_ID } from '../src/config';
 import { createApi } from '../src/lib/api';
 import { toCalendar } from '../src/lib/calendar';
 import { loadGames } from '../src/lib/loadPlayer';
+import { translate } from '../src/lib/translate';
 import { NHL } from './nhl';
 
 const validZone = (timeZone) => {
@@ -16,6 +17,7 @@ const validZone = (timeZone) => {
 /**
  * The feed calendar apps subscribe to. Plain, it has every game this season.
  * With ?before=23&tz=Europe/Stockholm it has only those that start before 23:00.
+ * ?lang=sv writes it in Swedish.
  */
 export async function calendar(query, api = createApi(NHL)) {
   const before = query.has('before') ? Number(query.get('before')) : null;
@@ -39,6 +41,7 @@ export async function calendar(query, api = createApi(NHL)) {
       body: toCalendar({
         name: `${player.firstName.default} ${player.lastName.default}`,
         games,
+        text: translate(query.get('lang')),
         before,
         timeZone,
       }),

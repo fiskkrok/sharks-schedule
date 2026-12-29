@@ -35,18 +35,16 @@ function when(game) {
   ];
 }
 
-function event(game, now) {
+function event(game, text, now) {
   const off = game.state === 'postponed' || game.state === 'cancelled';
-  const versus = game.home || game.neutral ? 'vs' : 'at';
-  const title = `${game.us.name} ${versus} ${game.them.name}`;
-  const label = game.state === 'postponed' ? 'Postponed' : 'Cancelled';
+  const title = text.matchup(game);
   return [
     'BEGIN:VEVENT',
     `UID:${game.id}@liljegren-schedule`,
     `DTSTAMP:${stamp(now)}`,
     ...when(game),
     // No scores: a calendar shouldn't give away a game you plan to watch later.
-    `SUMMARY:${escape(off ? `${label}: ${title}` : title)}`,
+    `SUMMARY:${escape(off ? `${text[game.state]}: ${title}` : title)}`,
     ...(game.venue ? [`LOCATION:${escape(game.venue)}`] : []),
     ...(game.page ? [`URL:${game.page}`] : []),
     `STATUS:${off ? 'CANCELLED' : 'CONFIRMED'}`,
@@ -59,6 +57,7 @@ function event(game, now) {
 export function toCalendar({
   name,
   games,
+  text,
   before,
   timeZone,
   now = new Date(),
@@ -78,7 +77,7 @@ export function toCalendar({
     `X-WR-CALNAME:${escape(name)}`,
     'REFRESH-INTERVAL;VALUE=DURATION:PT6H',
     'X-PUBLISHED-TTL:PT6H',
-    ...wanted.flatMap((game) => event(game, now)),
+    ...wanted.flatMap((game) => event(game, text, now)),
     'END:VCALENDAR',
   ]
     .map((line) => `${fold(line)}\r\n`)

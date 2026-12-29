@@ -1,4 +1,5 @@
 import { clock, minutes, signed } from '../lib/format';
+import { useText } from '../text';
 import EdgeStats from './EdgeStats';
 import IceTimeChart from './IceTimeChart';
 import TeammateBars from './TeammateBars';
@@ -13,6 +14,7 @@ const Section = ({ title, children }) => (
 );
 
 export default function SeasonView({ season, player, firstName }) {
+  const text = useText();
   const { games, team, seasonId } = season;
   const finals = games.filter(
     (game) => game.state === 'final' && game.type === 2
@@ -20,12 +22,7 @@ export default function SeasonView({ season, player, firstName }) {
   const lines = finals.filter((game) => game.line).map((game) => game.line);
 
   if (lines.length === 0) {
-    return (
-      <p className="px-5 pt-7">
-        {firstName} hasn&apos;t played an NHL game this season yet. Earlier
-        seasons are under Career.
-      </p>
-    );
+    return <p className="px-5 pt-7">{text.notPlayedYet(firstName)}</p>;
   }
 
   const sum = (key) =>
@@ -33,24 +30,22 @@ export default function SeasonView({ season, player, firstName }) {
   const goals = sum('goals');
   const assists = sum('assists');
   const iceTime = lines.reduce((total, line) => total + minutes(line.toi), 0);
-  const group = player.position === 'D' ? 'defensemen' : 'forwards';
+  const group = player.position === 'D' ? 'D' : 'F';
   const teamName = player.teamCommonName?.default ?? team;
 
   const figures = [
-    ['Goals', goals],
-    ['Assists', assists],
-    ['Points', goals + assists],
-    ['Plus/minus', signed(sum('plusMinus'))],
-    ['Ice time', clock(iceTime / lines.length)],
-    ['Penalty min', sum('pim')],
+    [text.stat.goals, goals],
+    [text.stat.assists, assists],
+    [text.stat.points, goals + assists],
+    [text.stat.plusMinus, signed(sum('plusMinus'))],
+    [text.stat.toi, clock(iceTime / lines.length)],
+    [text.stat.pimShort, sum('pim')],
   ];
 
   return (
     <>
-      <Section title={`${seasonName(seasonId)} regular season`}>
-        <p>
-          Played {lines.length} of {finals.length} games.
-        </p>
+      <Section title={text.regularSeason(seasonName(seasonId))}>
+        <p>{text.playedOf(lines.length, finals.length)}</p>
         <dl className="mt-4 grid grid-cols-3 gap-y-5 border-y border-line py-4">
           {figures.map(([label, value]) => (
             <div key={label} className="flex flex-col-reverse">
@@ -62,19 +57,18 @@ export default function SeasonView({ season, player, firstName }) {
           ))}
         </dl>
       </Section>
-      <Section title="Ice time per game">
+      <Section title={text.iceTimeTitle}>
         <IceTimeChart games={finals} />
       </Section>
-      <Section title={`Among ${teamName} ${group}`}>
+      <Section title={text.among[group](teamName)}>
         <TeammateBars
           team={team}
-          teamName={group}
           season={seasonId}
           playerId={player.playerId}
-          position={player.position}
+          group={group}
         />
       </Section>
-      <Section title="Tracked on the ice">
+      <Section title={text.trackedTitle}>
         <EdgeStats playerId={player.playerId} season={seasonId} group={group} />
       </Section>
     </>

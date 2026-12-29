@@ -4,6 +4,7 @@ import CalendarDialog from './components/CalendarDialog';
 import CareerView from './components/CareerView';
 import GameDialog from './components/GameDialog';
 import GameList from './components/GameList';
+import InstallLink from './components/InstallLink';
 import NextGame from './components/NextGame';
 import SeasonView from './components/SeasonView';
 import Sweater from './components/Sweater';
@@ -16,15 +17,15 @@ import { startsBefore } from './lib/format';
 import { loadPlayer } from './lib/loadPlayer';
 import { readStore, writeStore } from './lib/store';
 import { applyTheme } from './lib/theme';
+import { useText } from './text';
 
-const TABS = ['Games', 'Season', 'Career'];
+const TABS = ['games', 'season', 'career'];
 const loadApp = (id) => loadPlayer(api, id);
-const SAVED = 'season-v1'; // change the number when the shape of the data does
+const SAVED = 'season-v2'; // change the number when the shape of the data does
 const STALE_MS = 10 * 60 * 1000;
 
 const tabFromHash = () =>
-  TABS.find((tab) => `#${tab.toLowerCase()}` === window.location.hash) ??
-  TABS[0];
+  TABS.find((tab) => `#${tab}` === window.location.hash) ?? TABS[0];
 
 /** Tabs live in the address, so back works and each one can be linked to. */
 function useTab() {
@@ -51,6 +52,7 @@ function useRefreshOnReturn(data, reload) {
 }
 
 export default function App() {
+  const text = useText();
   const { data: fresh, error, reload } = useAsync(loadApp, PLAYER_ID);
   // Last visit's schedule shows at once and is replaced when the new one lands.
   const [saved] = useState(() => readStore(SAVED));
@@ -97,20 +99,20 @@ export default function App() {
       <Sweater
         lastName={lastName}
         number={number}
-        subtitle={teamName ?? (player ? 'Not with an NHL team right now' : '')}
+        subtitle={teamName ?? (player ? text.noTeam : '')}
         mode={mode}
         onToggleMode={toggleMode}
       />
       <main className="mx-auto w-full max-w-2xl pb-16">
         {data && error && (
           <p role="status" className="border-b border-line px-5 py-3">
-            Couldn&apos;t refresh, so this is the last saved schedule.{' '}
+            {text.notRefreshed}{' '}
             <button
               type="button"
               onClick={reload}
               className="font-semibold text-accent underline underline-offset-4"
             >
-              Try again
+              {text.retry}
             </button>
           </p>
         )}
@@ -126,21 +128,19 @@ export default function App() {
         ) : error ? (
           <div className="px-5 pt-7">
             <h2 className="font-display text-4xl font-bold">
-              The schedule didn&apos;t load
+              {text.failedTitle}
             </h2>
-            <p className="mt-2">
-              The NHL&apos;s stats service isn&apos;t answering right now.
-            </p>
+            <p className="mt-2">{text.failedBody}</p>
             <button
               type="button"
               onClick={reload}
               className="mt-4 min-h-11 bg-body px-5 font-semibold text-on-body"
             >
-              Try again
+              {text.retry}
             </button>
           </div>
         ) : (
-          <p className="px-5 pt-7 text-muted">Loading games…</p>
+          <p className="px-5 pt-7 text-muted">{text.loading}</p>
         )}
       </main>
       {open && (
@@ -158,6 +158,7 @@ export default function App() {
 }
 
 function Content({ season, live, now, mode, tab, onOpen }) {
+  const text = useText();
   const [earlyOnly, setEarlyOnly] = useState(() => readStore('early') ?? false);
   const [calendar, setCalendar] = useState(false);
   const { player, team, games, standings } = season;
@@ -181,6 +182,10 @@ function Content({ season, live, now, mode, tab, onOpen }) {
     writeStore('early', event.target.checked);
   };
 
+  const zone = Intl.DateTimeFormat()
+    .resolvedOptions()
+    .timeZone.replaceAll('_', ' ');
+
   return (
     <>
       {team && (
@@ -197,38 +202,31 @@ function Content({ season, live, now, mode, tab, onOpen }) {
         />
       )}
       <nav
-        aria-label="Sections"
+        aria-label={text.sections}
         className="sticky top-0 z-10 flex border-y border-line bg-page px-5"
       >
         {TABS.map((item) => (
           <a
             key={item}
-            href={`#${item.toLowerCase()}`}
+            href={`#${item}`}
             aria-current={item === tab ? 'page' : undefined}
             className="mr-7 flex min-h-12 items-center border-b-3 border-transparent text-muted aria-[current]:border-accent aria-[current]:font-semibold aria-[current]:text-ink"
           >
-            {item}
+            {text.tabs[item]}
           </a>
         ))}
       </nav>
-      {!team && tab !== 'Career' && (
-        <p className="px-5 pt-7">
-          {firstName}&apos;s games and season stats show up here when he is with
-          an NHL team. Everything so far is under Career.
-        </p>
+      {!team && tab !== 'career' && (
+        <p className="px-5 pt-7">{text.noTeamBody(firstName)}</p>
       )}
-      {team && tab === 'Games' && (
+      {team && tab === 'games' && (
         <>
           <GameList
-            title="Coming up"
+            title={text.comingUp}
             games={filtered ? early : ahead}
             currentTeam={team}
             mode={mode}
-            empty={
-              filtered
-                ? `No games before ${LATEST_START}:00 on the schedule.`
-                : 'Nothing on the schedule right now.'
-            }
+            empty={filtered ? text.noneEarly(LATEST_START) : text.noneAhead}
             onOpen={onOpen}
             action={
               <button
@@ -236,7 +234,7 @@ function Content({ season, live, now, mode, tab, onOpen }) {
                 onClick={() => setCalendar(true)}
                 className="min-h-11 font-semibold text-accent underline underline-offset-4"
               >
-                Add to calendar
+                {text.addToCalendar}
               </button>
             }
           >
@@ -249,37 +247,34 @@ function Content({ season, live, now, mode, tab, onOpen }) {
                   className="size-5 accent-accent"
                 />
                 <span>
-                  Only games before {LATEST_START}:00{' '}
+                  {text.onlyEarly(LATEST_START)}{' '}
                   <span className="text-muted">
-                    ({early.length} of {ahead.length})
+                    {text.outOf(early.length, ahead.length)}
                   </span>
                 </span>
               </label>
             )}
           </GameList>
           <GameList
-            title="Results"
+            title={text.results}
             games={results}
             currentTeam={team}
             mode={mode}
-            empty="No games played yet this season."
+            empty={text.noResults}
             onOpen={onOpen}
           />
           <p className="px-5 pt-8 text-[0.9375rem] text-muted">
-            Times are in your time zone,{' '}
-            {Intl.DateTimeFormat()
-              .resolvedOptions()
-              .timeZone.replaceAll('_', ' ')}
-            .
+            {text.timeZone(zone)}
           </p>
         </>
       )}
-      {team && tab === 'Season' && (
+      {team && tab === 'season' && (
         <SeasonView season={season} player={player} firstName={firstName} />
       )}
-      {tab === 'Career' && (
+      {tab === 'career' && (
         <CareerView player={player} team={team} mode={mode} />
       )}
+      <InstallLink />
       {calendar && (
         <CalendarDialog
           earlyOnly={filtered}

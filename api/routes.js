@@ -1,4 +1,3 @@
-import { blocks } from './blocks';
 import { calendar } from './calendar';
 import { news } from './news';
 import { nhl } from './nhl';
@@ -7,7 +6,6 @@ import { nhl } from './nhl';
 export const ROUTES = {
   'calendar.ics': ({ query }) => calendar(query),
   news: ({ query }) => news(query),
-  'blocks/{team}': ({ params }) => blocks(params.team),
   'nhl/{*path}': ({ params }) => nhl(params.path),
 };
 

@@ -12,7 +12,12 @@ const METRICS = [
 ];
 
 // Blocked shots take a while to add up, so only fetch them when asked for.
-const loadBlocks = async (team) => (team ? site.blocks(team) : null);
+const loadBlocks = async (team) => {
+  if (!team) return null;
+  const counted = await site.blocks();
+  if (counted.team !== team) throw new Error('Still counting for his old team');
+  return counted;
+};
 
 export default function TeammateBars({ team, season, playerId, group }) {
   const text = useText();
@@ -86,6 +91,9 @@ export default function TeammateBars({ team, season, playerId, group }) {
           </ol>
           <p className="mt-3 text-[0.9375rem] text-muted">
             {metric.key === 'toi' ? text.averagePerGame : text.seasonTotals}
+            {wantsBlocks &&
+              blocks.data?.games < blocks.data?.of &&
+              ` ${text.blocksSoFar(blocks.data.games, blocks.data.of)}`}
           </p>
         </>
       )}

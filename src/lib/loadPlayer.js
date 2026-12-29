@@ -4,12 +4,10 @@ const REGULAR = 2;
 const PLAYOFFS = 3;
 const RECENT_MS = 3 * 24 * 60 * 60 * 1000;
 
-const loadLog = async (api, id, season) => {
+const loadLog = async (api, id, season, types) => {
   // A season he hasn't played in yet answers with an error, not an empty list.
   const logs = await Promise.all(
-    [REGULAR, PLAYOFFS].map((type) =>
-      api.gameLog(id, season, type).catch(() => null)
-    )
+    types.map((type) => api.gameLog(id, season, type).catch(() => null))
   );
   return logs.flatMap((log) => log?.gameLog ?? []);
 };
@@ -43,7 +41,13 @@ export async function loadGames(api, id) {
 
   const schedule = await api.schedule(team);
   const seasonId = schedule.currentSeason;
-  const log = await loadLog(api, id, seasonId);
+  const inPlayoffs = schedule.games.some((game) => game.gameType === PLAYOFFS);
+  const log = await loadLog(
+    api,
+    id,
+    seasonId,
+    inPlayoffs ? [REGULAR, PLAYOFFS] : [REGULAR]
+  );
 
   const formerTeams = new Set(stints(log, team).map((run) => run.team));
   formerTeams.delete(team);

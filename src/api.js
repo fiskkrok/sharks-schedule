@@ -1,7 +1,7 @@
-import { API_BASE } from './config';
-import { createApi } from './lib/api';
+import { ALERTS_URL, API_BASE } from './config';
+import { createApi, readFrom } from './lib/api';
 
-export const api = createApi(API_BASE);
+export const api = createApi(readFrom(API_BASE));
 
 const getJson = async (path) => {
   const response = await fetch(path, { signal: AbortSignal.timeout(20_000) });
@@ -9,8 +9,8 @@ const getJson = async (path) => {
   return response.json();
 };
 
-/** What this site adds to the NHL's data. See api/. */
+/** What we add to the NHL's data. See api/ and alerts/. */
 export const site = {
   news: (language) => getJson(`/api/news?lang=${language}`),
-  blocks: (team) => getJson(`/api/blocks/${team}`),
+  blocks: () => getJson(`${ALERTS_URL}/blocks`),
 };

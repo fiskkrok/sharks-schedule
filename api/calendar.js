@@ -3,7 +3,7 @@ import { createApi } from '../src/lib/api';
 import { toCalendar } from '../src/lib/calendar';
 import { loadGames } from '../src/lib/loadPlayer';
 import { translate } from '../src/lib/translate';
-import { NHL } from './nhl';
+import { readNhl } from './nhl';
 
 const validZone = (timeZone) => {
   try {
@@ -19,7 +19,7 @@ const validZone = (timeZone) => {
  * With ?before=23&tz=Europe/Stockholm it has only those that start before 23:00.
  * ?lang=sv writes it in Swedish.
  */
-export async function calendar(query, api = createApi(NHL)) {
+export async function calendar(query, api = createApi(readNhl)) {
   const before = query.has('before') ? Number(query.get('before')) : null;
   const timeZone = query.get('tz') ?? 'UTC';
   if (

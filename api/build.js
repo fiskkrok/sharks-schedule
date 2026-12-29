@@ -11,6 +11,7 @@ await build({
   target: 'node22',
   format: 'cjs',
   external: ['@azure/functions-core'], // provided by the Azure runtime
+  define: { 'import.meta.env': 'undefined' }, // only Vite has that
 });
 await copyFile('api/host.json', 'build/api/host.json');
 await writeFile(

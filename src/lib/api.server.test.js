@@ -1,41 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { blocks } from '../../api/blocks';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mergeStories, pickPosts } from '../../api/news';
+import { forget, nhl } from '../../api/nhl';
 import { answer } from '../../api/routes';
-
-describe('blocked shots', () => {
-  const box = (id, home, away) => ({
-    id,
-    homeTeam: { abbrev: 'WSH' },
-    awayTeam: { abbrev: 'NYI' },
-    playerByGameStats: {
-      homeTeam: { forwards: [], defense: home },
-      awayTeam: { forwards: [], defense: away },
-    },
-  });
-  const line = (playerId, blockedShots) => ({ playerId, blockedShots });
-  const api = {
-    schedule: async () => ({
-      games: [
-        { id: 1, gameType: 1, gameState: 'FINAL' }, // preseason
-        { id: 2, gameType: 2, gameState: 'OFF' },
-        { id: 3, gameType: 2, gameState: 'OFF' },
-        { id: 4, gameType: 2, gameState: 'FUT' },
-      ],
-    }),
-    boxscore: async (id) =>
-      box(id, [line(8, id), ...(id === 3 ? [line(9, 5)] : [])], [line(7, 50)]),
-  };
-
-  it('adds up finished regular season games for our side only', async () => {
-    const { jsonBody } = await blocks('WSH', api);
-    expect(jsonBody).toEqual({ games: 2, blocks: { 8: 5, 9: 5 } });
-  });
-
-  it('refuses anything that is not a team', async () => {
-    expect((await blocks('../x', api)).status).toBe(404);
-  });
-});
 
 describe('news', () => {
   const story = (title, date) => ({ title, date });
@@ -92,6 +58,57 @@ describe('news', () => {
 it('sends paths to the right place', async () => {
   const none = new URLSearchParams();
   expect((await answer('nhl/draft/picks', none)).status).toBe(404);
-  expect((await answer('blocks/wsh', none)).status).toBe(404);
   expect((await answer('whatever', none)).status).toBe(404);
+});
+
+describe('asking the NHL', () => {
+  const PATH = 'standings/now';
+  let asked;
+  const nhlSays = (...answers) => {
+    asked = 0;
+    vi.stubGlobal('fetch', async () => {
+      const [status, body, headers] =
+        answers[Math.min(asked, answers.length - 1)];
+      asked += 1;
+      return new Response(body, { status, headers });
+    });
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    forget();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('asks once for everyone who wants the same thing', async () => {
+    nhlSays([200, '1']);
+    await Promise.all([nhl(PATH), nhl(PATH), nhl(PATH)]);
+    await nhl(PATH);
+    expect(asked).toBe(1);
+  });
+
+  it('waits when told to, then tries again', async () => {
+    nhlSays([429, '', { 'Retry-After': '1' }], [200, '1']);
+    expect((await nhl(PATH)).body).toBe('1');
+    expect(asked).toBe(2);
+  });
+
+  it('uses the last good answer when the NHL keeps saying no', async () => {
+    nhlSays([200, 'good'], [429, '', { 'Retry-After': '60' }]);
+    await nhl(PATH);
+    vi.advanceTimersByTime(20 * 60_000);
+    expect((await nhl(PATH)).body).toBe('good');
+    expect((await nhl(PATH)).body).toBe('good');
+    expect(asked).toBe(2); // and leaves it alone for that minute
+  });
+
+  it('says so when there is nothing to fall back on', async () => {
+    nhlSays([429, '', { 'Retry-After': '60' }]);
+    const answer = await nhl(PATH);
+    expect(answer.status).toBe(503);
+    expect(answer.headers['Cache-Control']).toBe('no-store');
+  });
 });

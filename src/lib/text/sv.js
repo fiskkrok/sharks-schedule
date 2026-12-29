@@ -160,7 +160,8 @@ export default {
   averagePerGame: 'Snitt per match.',
   seasonTotals:
     'Totalt för säsongen, så spelare med fler matcher har en fördel.',
-  loadingBlocks: 'Räknar ihop blockerade skott från alla matcher…',
+  loadingBlocks: 'Hämtar blockerade skott…',
+  blocksSoFar: (n, total) => `Hittills är ${n} av ${total} matcher räknade.`,
   blocksFailed:
     'Blockerade skott gick inte att hämta. Välj dem igen för att försöka på nytt.',
   trackedTitle: 'Uppmätt på isen',

@@ -1,52 +1,21 @@
-// import { defineConfig } from 'vite'
-// import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
-// export default defineConfig({
-//   plugins: [react()],
-//   base: '/fiskkrok/',
-//   server: {
-//     proxy: {
-//       '/api/v1': {
-//         target: 'https://api-web.nhle.com',
-//         changeOrigin: true,
-//         rewrite: (path) => path.replace(/^\/api/, ''),
-//         followRedirects: true,
-//         secure: false
-//       },
-//       '/api/logos': {
-//         target: 'https://www-league.nhlstatic.com',
-//         changeOrigin: true,
-//         rewrite: (path) => path.replace(/^\/api\/logos/, ''),
-//         secure: false
-//       }
-//     }
-//   }
-// })
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+// The NHL API sends no CORS headers, so the browser can't call it directly.
+// Locally Vite forwards /api; in production the Cloudflare worker does the
+// same job (see src/config.js). Both map /api/<path> to /v1/<path>.
+const proxy = {
+  '/api': {
+    target: 'https://api-web.nhle.com',
+    changeOrigin: true,
+    followRedirects: true, // the /now endpoints answer with a 307
+    rewrite: (path) => path.replace(/^\/api/, '/v1'),
+  },
+};
 
-export default defineConfig(({ command }) =>
-{
-  const isDevelopment = command === 'serve'
-
-  return {
-    plugins: [react()],
-    base: '/',
-    server: isDevelopment ? {
-      proxy: {
-        '/api/v1': {
-          target: 'https://api-web.nhle.com',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
-          secure: false
-        },
-        '/api/logos': {
-          target: 'https://www-league.nhlstatic.com',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api\/logos/, ''),
-          secure: false
-        }
-      }
-    } : {}
-  }
-})
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: { proxy },
+  preview: { proxy },
+});

@@ -1,249 +1,218 @@
-import React, { useState, useEffect } from 'react';
-import { Moon, Sun } from 'lucide-react';
-import GameCard from './components/GameCard';
-import GameStatsModal from './components/GameStatsModal';
-import { isGameInFuture } from './utils/dateUtils';
-import { useGames } from './context/GamesContext';
-import PlayerStats from './components/PlayerStats';
-const INITIAL_BATCH_SIZE = 3;
-const ADDITIONAL_BATCH_SIZE = 3;
+import { useCallback, useEffect, useState } from 'react';
+import CareerView from './components/CareerView';
+import GameDialog from './components/GameDialog';
+import GameList from './components/GameList';
+import NextGame from './components/NextGame';
+import SeasonView from './components/SeasonView';
+import Sweater from './components/Sweater';
+import { PLAYER_ID } from './config';
+import { useAsync } from './hooks/useAsync';
+import { useLiveGame } from './hooks/useLiveGame';
+import { useMode } from './hooks/useMode';
+import { useNow } from './hooks/useNow';
+import { loadPlayer } from './lib/loadPlayer';
+import { readStore, writeStore } from './lib/store';
+import { applyTheme } from './lib/theme';
 
-const App = () => {
-  const [darkMode, setDarkMode] = useState(false);
-  const [userTimeZone, setUserTimeZone] = useState('UTC');
-  // Remove the local loading state since we're using context loading
-  const [error, setError] = useState(null);
-  const [visibleUpcomingGames, setVisibleUpcomingGames] =
-    useState(INITIAL_BATCH_SIZE);
-  const [visiblePastGames, setVisiblePastGames] = useState(INITIAL_BATCH_SIZE);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [showPlayerStats, setShowPlayerStats] = useState(false);
-  const [selectedGame, setSelectedGame] = useState(null);
+const TABS = ['Games', 'Season', 'Career'];
+const STALE_MS = 10 * 60 * 1000;
 
-  // Get games from context
-  const {
-    allGames = [],
-    loading: gamesLoading,
-    loadMoreGames,
-    hasMore,
-  } = useGames();
-  const sharksGames =
-    allGames?.filter(
-      (game) =>
-        game?.homeTeam?.abbrev === 'SJS' || game?.awayTeam?.abbrev === 'SJS'
-    ) || [];
+const tabFromHash = () =>
+  TABS.find((tab) => `#${tab.toLowerCase()}` === window.location.hash) ??
+  TABS[0];
+
+/** Tabs live in the address, so back works and each one can be linked to. */
+function useTab() {
+  const [tab, setTab] = useState(tabFromHash);
   useEffect(() => {
-    setUserTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setDarkMode(true);
-    }
+    const update = () => setTab(tabFromHash());
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
   }, []);
+  return tab;
+}
 
-  const handleGameCardClick = (game) => {
-    setSelectedGame(game);
-    setShowPlayerStats(true);
-  };
+/** Fetch again when the tab comes back after a while. */
+function useRefreshOnReturn(data, reload) {
+  useEffect(() => {
+    if (!data) return undefined;
+    const loadedAt = Date.now();
+    const refresh = () => {
+      if (!document.hidden && Date.now() - loadedAt > STALE_MS) reload();
+    };
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, [data, reload]);
+}
 
-  const loadMoreUpcomingGames = async () => {
-    setLoadingMore(true);
-    if (upcomingGames.length > visibleUpcomingGames) {
-      // If we already have more games loaded, just show more
-      setVisibleUpcomingGames((prev) => prev + ADDITIONAL_BATCH_SIZE);
-      setLoadingMore(false);
-    } else if (hasMore) {
-      // If we need to fetch more games
-      await loadMoreGames();
-      setVisibleUpcomingGames((prev) => prev + ADDITIONAL_BATCH_SIZE);
-      setLoadingMore(false);
-    }
-  };
+export default function App() {
+  const { data, error, reload } = useAsync(loadPlayer, PLAYER_ID);
+  const [mode, toggleMode] = useMode();
+  const [open, setOpen] = useState(null);
+  const now = useNow();
+  const tab = useTab();
+  const games = data?.games ?? [];
+  const live = useLiveGame(games, now, reload);
+  useRefreshOnReturn(data, reload);
 
-  const loadMorePastGames = async () => {
-    setLoadingMore(true);
-    if (pastGames.length > visiblePastGames) {
-      // If we already have more games loaded, just show more
-      setVisiblePastGames((prev) => prev + ADDITIONAL_BATCH_SIZE);
-      setLoadingMore(false);
-    } else if (hasMore) {
-      // If we need to fetch more games
-      await loadMoreGames();
-      setVisiblePastGames((prev) => prev + ADDITIONAL_BATCH_SIZE);
-      setLoadingMore(false);
-    }
-  };
+  const player = data?.player;
+  const sweater = player
+    ? {
+        team: data.team,
+        number: player.sweaterNumber ?? null,
+        lastName: player.lastName.default,
+        teamName: player.fullTeamName?.default ?? null,
+      }
+    : readStore('sweater');
+  const { team, number, lastName, teamName } = sweater ?? {};
 
-  if (gamesLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t-transparent mx-auto mb-4"></div>
-          <div className="text-lg font-medium text-gray-900 dark:text-white">
-            Loading schedule...
-          </div>
-        </div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    applyTheme({ team, number, mode });
+  }, [team, number, mode]);
 
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-        <div className="text-lg font-medium text-red-600 dark:text-red-400">
-          {error}
-        </div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    if (!player) return;
+    writeStore('sweater', { team, number, lastName, teamName });
+    document.title = [`${player.firstName.default} ${lastName}`, teamName]
+      .filter(Boolean)
+      .join(', ');
+  }, [player, team, number, lastName, teamName]);
 
-  const upcomingGames = sharksGames.filter((game) =>
-    isGameInFuture(game.startTimeUTC)
-  );
-
-  const pastGames = sharksGames
-    .filter((game) => !isGameInFuture(game.startTimeUTC))
-    .sort((a, b) => new Date(b.startTimeUTC) - new Date(a.startTimeUTC));
+  const closeDialog = useCallback(() => setOpen(null), []);
 
   return (
-    <div
-      className={`min-h-screen ${darkMode ? 'dark bg-gray-900' : 'bg-gray-100'}`}
-    >
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        {/* Header section */}
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-              Sharks Schedule
-            </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Times shown in {userTimeZone}
-            </p>
-          </div>
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={() => setShowPlayerStats(true)}
-              className="flex items-center px-3 py-2 rounded-lg bg-teal-500 hover:bg-teal-600 transition-colors text-white"
-            >
-              <span className="text-sm font-bold mr-1">#37</span>
-              <span className="text-sm font-semibold">Timothy</span>
-            </button>
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
-            >
-              {darkMode ? (
-                <Sun className="w-6 h-6 text-gray-200" />
-              ) : (
-                <Moon className="w-6 h-6 text-gray-600" />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Upcoming Games section */}
-        <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-            Upcoming Games
-          </h2>
-          <div className="space-y-4">
-            {upcomingGames.slice(0, visibleUpcomingGames).map((game) => (
-              <GameCard
-                key={game.id}
-                game={game}
-                userTimeZone={userTimeZone}
-                onCardClick={handleGameCardClick}
-                allGames={allGames}
-              />
-            ))}
-          </div>
-          {upcomingGames.length > visibleUpcomingGames && (
-            <button
-              onClick={loadMoreUpcomingGames}
-              disabled={loadingMore}
-              className="mt-4 w-full px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-600 
-                transition-colors text-white font-medium disabled:opacity-50 
-                disabled:cursor-not-allowed"
-            >
-              {loadingMore ? (
-                <div className="flex items-center justify-center gap-2">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
-                  <span>Loading more games...</span>
-                </div>
-              ) : (
-                <>
-                  Show More Upcoming Games
-                  <span className="text-sm ml-1 opacity-75">
-                    ({upcomingGames.length - visibleUpcomingGames} remaining)
-                  </span>
-                </>
-              )}
-            </button>
-          )}
-        </div>
-
-        {/* Past Games section */}
-        <div>
-          <h2 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-            Past Games
-          </h2>
-          <div className="space-y-4">
-            {pastGames.slice(0, visiblePastGames).map((game) => (
-              <GameCard
-                key={game.id}
-                game={game}
-                userTimeZone={userTimeZone}
-                onCardClick={handleGameCardClick}
-                allGames={allGames}
-              />
-            ))}
-            {loadingMore && (
-              <div className="animate-pulse">
-                <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-lg" />
-              </div>
-            )}
-          </div>
-          {pastGames.length > visiblePastGames && (
-            <button
-              onClick={loadMorePastGames}
-              disabled={loadingMore}
-              className="mt-4 w-full px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-600 
-                transition-colors text-white font-medium group disabled:opacity-50 
-                disabled:cursor-not-allowed"
-            >
-              {loadingMore ? (
-                <div className="flex items-center justify-center gap-2">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent" />
-                  <span>Loading more games...</span>
-                </div>
-              ) : (
-                <>
-                  Show More Past Games
-                  <span className="text-sm ml-1 opacity-75 group-hover:opacity-100">
-                    ({pastGames.length - visiblePastGames} remaining)
-                  </span>
-                </>
-              )}
-            </button>
-          )}
-        </div>
-
-        {/* Game Stats Modal */}
-        {showPlayerStats && selectedGame && (
-          <GameStatsModal
-            game={selectedGame}
-            isOpen={showPlayerStats}
-            onClose={() => setShowPlayerStats(false)}
+    <div className="lg:grid lg:grid-cols-[2fr_3fr]">
+      <Sweater
+        lastName={lastName}
+        number={number}
+        subtitle={teamName ?? (player ? 'Not with an NHL team right now' : '')}
+        mode={mode}
+        onToggleMode={toggleMode}
+      />
+      <main className="mx-auto w-full max-w-2xl pb-16">
+        {data ? (
+          <Content
+            season={data}
+            live={live}
+            now={now}
+            mode={mode}
+            tab={tab}
+            onOpen={setOpen}
           />
+        ) : error ? (
+          <div className="px-5 pt-7">
+            <h2 className="font-display text-4xl font-bold">
+              The schedule didn&apos;t load
+            </h2>
+            <p className="mt-2">
+              The NHL&apos;s stats service isn&apos;t answering right now.
+            </p>
+            <button
+              type="button"
+              onClick={reload}
+              className="mt-4 min-h-11 bg-body px-5 font-semibold text-on-body"
+            >
+              Try again
+            </button>
+          </div>
+        ) : (
+          <p className="px-5 pt-7 text-muted">Loading games…</p>
         )}
-        <PlayerStats
-          game={selectedGame ?? null}
-          isOpen={showPlayerStats}
-          onClose={() => setShowPlayerStats(false)}
-          activeTab="season"
+      </main>
+      {open && (
+        <GameDialog
+          game={open}
+          standings={data.standings}
+          playerId={PLAYER_ID}
+          firstName={player.firstName.default}
+          mode={mode}
+          onClose={closeDialog}
         />
-      </div>
+      )}
     </div>
   );
-};
+}
 
-export default App;
+function Content({ season, live, now, mode, tab, onOpen }) {
+  const { player, team, games, standings } = season;
+  const firstName = player.firstName.default;
+  const results = games.filter((game) => game.state === 'final').reverse();
+  const ahead = games.filter(
+    (game) => game.state !== 'final' && game.id !== live?.game.id
+  );
+  const next = ahead.find(
+    (game) => game.state === 'upcoming' && new Date(game.start) > now
+  );
+
+  return (
+    <>
+      {team && (
+        <NextGame
+          live={live}
+          next={next}
+          last={results[0]}
+          standings={standings}
+          now={now}
+          playerId={PLAYER_ID}
+          firstName={firstName}
+          mode={mode}
+          onOpen={onOpen}
+        />
+      )}
+      <nav
+        aria-label="Sections"
+        className="sticky top-0 z-10 flex border-y border-line bg-page px-5"
+      >
+        {TABS.map((item) => (
+          <a
+            key={item}
+            href={`#${item.toLowerCase()}`}
+            aria-current={item === tab ? 'page' : undefined}
+            className="mr-7 flex min-h-12 items-center border-b-3 border-transparent text-muted aria-[current]:border-accent aria-[current]:font-semibold aria-[current]:text-ink"
+          >
+            {item}
+          </a>
+        ))}
+      </nav>
+      {!team && tab !== 'Career' && (
+        <p className="px-5 pt-7">
+          {firstName}&apos;s games and season stats show up here when he is with
+          an NHL team. Everything so far is under Career.
+        </p>
+      )}
+      {team && tab === 'Games' && (
+        <>
+          <GameList
+            title="Coming up"
+            games={ahead}
+            currentTeam={team}
+            mode={mode}
+            empty="Nothing on the schedule right now."
+            onOpen={onOpen}
+          />
+          <GameList
+            title="Results"
+            games={results}
+            currentTeam={team}
+            mode={mode}
+            empty="No games played yet this season."
+            onOpen={onOpen}
+          />
+          <p className="px-5 pt-8 text-[0.9375rem] text-muted">
+            Times are in your time zone,{' '}
+            {Intl.DateTimeFormat()
+              .resolvedOptions()
+              .timeZone.replaceAll('_', ' ')}
+            .
+          </p>
+        </>
+      )}
+      {team && tab === 'Season' && (
+        <SeasonView season={season} player={player} firstName={firstName} />
+      )}
+      {tab === 'Career' && (
+        <CareerView player={player} team={team} mode={mode} />
+      )}
+    </>
+  );
+}

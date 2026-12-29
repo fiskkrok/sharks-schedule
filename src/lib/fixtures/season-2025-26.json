@@ -1,0 +1,4082 @@
+{
+  "log": [
+    {
+      "gameId": 2025021276,
+      "teamAbbrev": "WSH",
+      "gameDate": "2026-04-12",
+      "goals": 0,
+      "assists": 0,
+      "toi": "21:16"
+    },
+    {
+      "gameId": 2025021044,
+      "teamAbbrev": "WSH",
+      "gameDate": "2026-03-14",
+      "goals": 0,
+      "assists": 0,
+      "toi": "15:45"
+    },
+    {
+      "gameId": 2025021028,
+      "teamAbbrev": "WSH",
+      "gameDate": "2026-03-12",
+      "goals": 0,
+      "assists": 0,
+      "toi": "15:50"
+    },
+    {
+      "gameId": 2025021026,
+      "teamAbbrev": "WSH",
+      "gameDate": "2026-03-11",
+      "goals": 0,
+      "assists": 0,
+      "toi": "14:48"
+    },
+    {
+      "gameId": 2025020928,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-02-26",
+      "goals": 0,
+      "assists": 0,
+      "toi": "15:08"
+    },
+    {
+      "gameId": 2025020897,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-02-04",
+      "goals": 1,
+      "assists": 0,
+      "toi": "20:08"
+    },
+    {
+      "gameId": 2025020881,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-02-02",
+      "goals": 0,
+      "assists": 0,
+      "toi": "19:53"
+    },
+    {
+      "gameId": 2025020854,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-29",
+      "goals": 0,
+      "assists": 1,
+      "toi": "24:56"
+    },
+    {
+      "gameId": 2025020838,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-27",
+      "goals": 0,
+      "assists": 0,
+      "toi": "17:21"
+    },
+    {
+      "gameId": 2025020808,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-23",
+      "goals": 0,
+      "assists": 0,
+      "toi": "19:41"
+    },
+    {
+      "gameId": 2025020781,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-20",
+      "goals": 0,
+      "assists": 0,
+      "toi": "21:15"
+    },
+    {
+      "gameId": 2025020773,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-19",
+      "goals": 0,
+      "assists": 1,
+      "toi": "20:50"
+    },
+    {
+      "gameId": 2025020749,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-16",
+      "goals": 0,
+      "assists": 0,
+      "toi": "18:15"
+    },
+    {
+      "gameId": 2025020742,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-15",
+      "goals": 0,
+      "assists": 0,
+      "toi": "19:04"
+    },
+    {
+      "gameId": 2025020715,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-11",
+      "goals": 0,
+      "assists": 1,
+      "toi": "18:55"
+    },
+    {
+      "gameId": 2025020700,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-10",
+      "goals": 0,
+      "assists": 0,
+      "toi": "22:38"
+    },
+    {
+      "gameId": 2025020681,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-07",
+      "goals": 0,
+      "assists": 1,
+      "toi": "23:59"
+    },
+    {
+      "gameId": 2025020675,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-06",
+      "goals": 0,
+      "assists": 0,
+      "toi": "18:48"
+    },
+    {
+      "gameId": 2025020649,
+      "teamAbbrev": "SJS",
+      "gameDate": "2026-01-03",
+      "goals": 0,
+      "assists": 2,
+      "toi": "21:39"
+    },
+    {
+      "gameId": 2025020543,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-18",
+      "goals": 0,
+      "assists": 0,
+      "toi": "20:46"
+    },
+    {
+      "gameId": 2025020527,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-16",
+      "goals": 0,
+      "assists": 0,
+      "toi": "21:38"
+    },
+    {
+      "gameId": 2025020480,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-11",
+      "goals": 0,
+      "assists": 0,
+      "toi": "18:56"
+    },
+    {
+      "gameId": 2025020469,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-09",
+      "goals": 0,
+      "assists": 0,
+      "toi": "18:30"
+    },
+    {
+      "gameId": 2025020455,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-07",
+      "goals": 0,
+      "assists": 0,
+      "toi": "20:30"
+    },
+    {
+      "gameId": 2025020438,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-05",
+      "goals": 0,
+      "assists": 0,
+      "toi": "15:48"
+    },
+    {
+      "gameId": 2025020425,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-03",
+      "goals": 0,
+      "assists": 0,
+      "toi": "18:40"
+    },
+    {
+      "gameId": 2025020410,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-12-01",
+      "goals": 0,
+      "assists": 0,
+      "toi": "19:32"
+    },
+    {
+      "gameId": 2025020400,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-29",
+      "goals": 0,
+      "assists": 0,
+      "toi": "21:58"
+    },
+    {
+      "gameId": 2025020385,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-28",
+      "goals": 0,
+      "assists": 0,
+      "toi": "19:24"
+    },
+    {
+      "gameId": 2025020371,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-26",
+      "goals": 0,
+      "assists": 0,
+      "toi": "20:35"
+    },
+    {
+      "gameId": 2025020351,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-23",
+      "goals": 0,
+      "assists": 0,
+      "toi": "19:54"
+    },
+    {
+      "gameId": 2025020342,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-22",
+      "goals": 0,
+      "assists": 0,
+      "toi": "15:37"
+    },
+    {
+      "gameId": 2025020330,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-20",
+      "goals": 0,
+      "assists": 0,
+      "toi": "22:15"
+    },
+    {
+      "gameId": 2025020276,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-13",
+      "goals": 0,
+      "assists": 0,
+      "toi": "22:00"
+    },
+    {
+      "gameId": 2025020243,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-08",
+      "goals": 0,
+      "assists": 1,
+      "toi": "19:18"
+    },
+    {
+      "gameId": 2025020230,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-07",
+      "goals": 0,
+      "assists": 0,
+      "toi": "20:13"
+    },
+    {
+      "gameId": 2025020217,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-05",
+      "goals": 0,
+      "assists": 0,
+      "toi": "15:49"
+    },
+    {
+      "gameId": 2025020198,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-02",
+      "goals": 0,
+      "assists": 0,
+      "toi": "21:25"
+    },
+    {
+      "gameId": 2025020184,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-11-01",
+      "goals": 0,
+      "assists": 0,
+      "toi": "7:18"
+    },
+    {
+      "gameId": 2025020176,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-30",
+      "goals": 0,
+      "assists": 2,
+      "toi": "23:10"
+    },
+    {
+      "gameId": 2025020165,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-28",
+      "goals": 0,
+      "assists": 0,
+      "toi": "20:10"
+    },
+    {
+      "gameId": 2025020142,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-26",
+      "goals": 0,
+      "assists": 1,
+      "toi": "27:28"
+    },
+    {
+      "gameId": 2025020124,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-24",
+      "goals": 0,
+      "assists": 0,
+      "toi": "24:28"
+    },
+    {
+      "gameId": 2025020116,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-23",
+      "goals": 0,
+      "assists": 0,
+      "toi": "26:50"
+    },
+    {
+      "gameId": 2025020055,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-14",
+      "goals": 0,
+      "assists": 0,
+      "toi": "20:48"
+    },
+    {
+      "gameId": 2025020036,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-11",
+      "goals": 0,
+      "assists": 0,
+      "toi": "21:21"
+    },
+    {
+      "gameId": 2025020020,
+      "teamAbbrev": "SJS",
+      "gameDate": "2025-10-09",
+      "goals": 0,
+      "assists": 0,
+      "toi": "18:32"
+    }
+  ],
+  "schedules": {
+    "SJS": [
+      {
+        "id": 2025010012,
+        "gameType": 1,
+        "gameDate": "2025-09-21",
+        "startTimeUTC": "2025-09-22T00:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010044,
+        "gameType": 1,
+        "gameDate": "2025-09-26",
+        "startTimeUTC": "2025-09-27T02:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010065,
+        "gameType": 1,
+        "gameDate": "2025-09-29",
+        "startTimeUTC": "2025-09-30T02:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010073,
+        "gameType": 1,
+        "gameDate": "2025-10-01",
+        "startTimeUTC": "2025-10-02T02:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010088,
+        "gameType": 1,
+        "gameDate": "2025-10-03",
+        "startTimeUTC": "2025-10-04T02:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010098,
+        "gameType": 1,
+        "gameDate": "2025-10-04",
+        "startTimeUTC": "2025-10-05T00:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "UTA",
+          "commonName": { "default": "Mammoth" },
+          "placeName": { "default": "Utah" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020020,
+        "gameType": 2,
+        "gameDate": "2025-10-09",
+        "startTimeUTC": "2025-10-10T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020036,
+        "gameType": 2,
+        "gameDate": "2025-10-11",
+        "startTimeUTC": "2025-10-12T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020055,
+        "gameType": 2,
+        "gameDate": "2025-10-14",
+        "startTimeUTC": "2025-10-15T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CAR",
+          "commonName": { "default": "Hurricanes" },
+          "placeName": { "default": "Carolina", "fr": "Caroline" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020075,
+        "gameType": 2,
+        "gameDate": "2025-10-17",
+        "startTimeUTC": "2025-10-18T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "UTA",
+          "commonName": { "default": "Mammoth" },
+          "placeName": { "default": "Utah" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020088,
+        "gameType": 2,
+        "gameDate": "2025-10-18",
+        "startTimeUTC": "2025-10-19T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "PIT",
+          "commonName": { "default": "Penguins" },
+          "placeName": { "default": "Pittsburgh" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 0
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020100,
+        "gameType": 2,
+        "gameDate": "2025-10-21",
+        "startTimeUTC": "2025-10-21T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "NYI",
+          "commonName": { "default": "Islanders" },
+          "placeName": { "default": "New York" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020116,
+        "gameType": 2,
+        "gameDate": "2025-10-23",
+        "startTimeUTC": "2025-10-23T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "NYR",
+          "commonName": { "default": "Rangers" },
+          "placeName": { "default": "New York" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020124,
+        "gameType": 2,
+        "gameDate": "2025-10-24",
+        "startTimeUTC": "2025-10-24T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020142,
+        "gameType": 2,
+        "gameDate": "2025-10-26",
+        "startTimeUTC": "2025-10-26T22:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "MIN",
+          "commonName": { "default": "Wild" },
+          "placeName": { "default": "Minnesota" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020165,
+        "gameType": 2,
+        "gameDate": "2025-10-28",
+        "startTimeUTC": "2025-10-29T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "LAK",
+          "commonName": { "default": "Kings" },
+          "placeName": { "default": "Los Angeles" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020176,
+        "gameType": 2,
+        "gameDate": "2025-10-30",
+        "startTimeUTC": "2025-10-31T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020184,
+        "gameType": 2,
+        "gameDate": "2025-11-01",
+        "startTimeUTC": "2025-11-01T20:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "COL",
+          "commonName": { "default": "Avalanche" },
+          "placeName": { "default": "Colorado" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020198,
+        "gameType": 2,
+        "gameDate": "2025-11-02",
+        "startTimeUTC": "2025-11-03T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "DET",
+          "commonName": { "default": "Red Wings" },
+          "placeName": { "default": "Detroit" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020217,
+        "gameType": 2,
+        "gameDate": "2025-11-05",
+        "startTimeUTC": "2025-11-06T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "SEA",
+          "commonName": { "default": "Kraken" },
+          "placeName": { "default": "Seattle" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020230,
+        "gameType": 2,
+        "gameDate": "2025-11-07",
+        "startTimeUTC": "2025-11-08T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WPG",
+          "commonName": { "default": "Jets" },
+          "placeName": { "default": "Winnipeg" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020243,
+        "gameType": 2,
+        "gameDate": "2025-11-08",
+        "startTimeUTC": "2025-11-09T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "FLA",
+          "commonName": { "default": "Panthers" },
+          "placeName": { "default": "Florida", "fr": "Floride" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020261,
+        "gameType": 2,
+        "gameDate": "2025-11-11",
+        "startTimeUTC": "2025-11-12T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "MIN",
+          "commonName": { "default": "Wild" },
+          "placeName": { "default": "Minnesota" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020276,
+        "gameType": 2,
+        "gameDate": "2025-11-13",
+        "startTimeUTC": "2025-11-14T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "CGY",
+          "commonName": { "default": "Flames" },
+          "placeName": { "default": "Calgary" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020295,
+        "gameType": 2,
+        "gameDate": "2025-11-15",
+        "startTimeUTC": "2025-11-16T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SEA",
+          "commonName": { "default": "Kraken" },
+          "placeName": { "default": "Seattle" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020314,
+        "gameType": 2,
+        "gameDate": "2025-11-18",
+        "startTimeUTC": "2025-11-19T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "UTA",
+          "commonName": { "default": "Mammoth" },
+          "placeName": { "default": "Utah" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020330,
+        "gameType": 2,
+        "gameDate": "2025-11-20",
+        "startTimeUTC": "2025-11-21T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "LAK",
+          "commonName": { "default": "Kings" },
+          "placeName": { "default": "Los Angeles" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020342,
+        "gameType": 2,
+        "gameDate": "2025-11-22",
+        "startTimeUTC": "2025-11-23T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "OTT",
+          "commonName": { "default": "Senators", "fr": "Sénateurs" },
+          "placeName": { "default": "Ottawa" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020351,
+        "gameType": 2,
+        "gameDate": "2025-11-23",
+        "startTimeUTC": "2025-11-24T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020371,
+        "gameType": 2,
+        "gameDate": "2025-11-26",
+        "startTimeUTC": "2025-11-27T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "COL",
+          "commonName": { "default": "Avalanche" },
+          "placeName": { "default": "Colorado" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020385,
+        "gameType": 2,
+        "gameDate": "2025-11-28",
+        "startTimeUTC": "2025-11-28T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VAN",
+          "commonName": { "default": "Canucks" },
+          "placeName": { "default": "Vancouver" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020400,
+        "gameType": 2,
+        "gameDate": "2025-11-29",
+        "startTimeUTC": "2025-11-30T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020410,
+        "gameType": 2,
+        "gameDate": "2025-12-01",
+        "startTimeUTC": "2025-12-02T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "UTA",
+          "commonName": { "default": "Mammoth" },
+          "placeName": { "default": "Utah" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020425,
+        "gameType": 2,
+        "gameDate": "2025-12-03",
+        "startTimeUTC": "2025-12-04T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020438,
+        "gameType": 2,
+        "gameDate": "2025-12-05",
+        "startTimeUTC": "2025-12-06T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "DAL",
+          "commonName": { "default": "Stars" },
+          "placeName": { "default": "Dallas" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020455,
+        "gameType": 2,
+        "gameDate": "2025-12-07",
+        "startTimeUTC": "2025-12-07T22:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "CAR",
+          "commonName": { "default": "Hurricanes" },
+          "placeName": { "default": "Carolina", "fr": "Caroline" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020469,
+        "gameType": 2,
+        "gameDate": "2025-12-09",
+        "startTimeUTC": "2025-12-10T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020480,
+        "gameType": 2,
+        "gameDate": "2025-12-11",
+        "startTimeUTC": "2025-12-12T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "TOR",
+          "commonName": { "default": "Maple Leafs" },
+          "placeName": { "default": "Toronto" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020497,
+        "gameType": 2,
+        "gameDate": "2025-12-13",
+        "startTimeUTC": "2025-12-13T20:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "PIT",
+          "commonName": { "default": "Penguins" },
+          "placeName": { "default": "Pittsburgh" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020527,
+        "gameType": 2,
+        "gameDate": "2025-12-16",
+        "startTimeUTC": "2025-12-17T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CGY",
+          "commonName": { "default": "Flames" },
+          "placeName": { "default": "Calgary" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020543,
+        "gameType": 2,
+        "gameDate": "2025-12-18",
+        "startTimeUTC": "2025-12-19T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "DAL",
+          "commonName": { "default": "Stars" },
+          "placeName": { "default": "Dallas" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020561,
+        "gameType": 2,
+        "gameDate": "2025-12-20",
+        "startTimeUTC": "2025-12-21T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SEA",
+          "commonName": { "default": "Kraken" },
+          "placeName": { "default": "Seattle" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020586,
+        "gameType": 2,
+        "gameDate": "2025-12-23",
+        "startTimeUTC": "2025-12-24T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020599,
+        "gameType": 2,
+        "gameDate": "2025-12-27",
+        "startTimeUTC": "2025-12-28T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "VAN",
+          "commonName": { "default": "Canucks" },
+          "placeName": { "default": "Vancouver" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020615,
+        "gameType": 2,
+        "gameDate": "2025-12-29",
+        "startTimeUTC": "2025-12-30T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020625,
+        "gameType": 2,
+        "gameDate": "2025-12-31",
+        "startTimeUTC": "2025-12-31T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "MIN",
+          "commonName": { "default": "Wild" },
+          "placeName": { "default": "Minnesota" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020649,
+        "gameType": 2,
+        "gameDate": "2026-01-03",
+        "startTimeUTC": "2026-01-03T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "TBL",
+          "commonName": { "default": "Lightning" },
+          "placeName": { "default": "Tampa Bay" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020675,
+        "gameType": 2,
+        "gameDate": "2026-01-06",
+        "startTimeUTC": "2026-01-07T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020681,
+        "gameType": 2,
+        "gameDate": "2026-01-07",
+        "startTimeUTC": "2026-01-08T03:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "LAK",
+          "commonName": { "default": "Kings" },
+          "placeName": { "default": "Los Angeles" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020700,
+        "gameType": 2,
+        "gameDate": "2026-01-10",
+        "startTimeUTC": "2026-01-10T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "DAL",
+          "commonName": { "default": "Stars" },
+          "placeName": { "default": "Dallas" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020715,
+        "gameType": 2,
+        "gameDate": "2026-01-11",
+        "startTimeUTC": "2026-01-12T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020742,
+        "gameType": 2,
+        "gameDate": "2026-01-15",
+        "startTimeUTC": "2026-01-16T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020749,
+        "gameType": 2,
+        "gameDate": "2026-01-16",
+        "startTimeUTC": "2026-01-17T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "DET",
+          "commonName": { "default": "Red Wings" },
+          "placeName": { "default": "Detroit" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020773,
+        "gameType": 2,
+        "gameDate": "2026-01-19",
+        "startTimeUTC": "2026-01-19T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "FLA",
+          "commonName": { "default": "Panthers" },
+          "placeName": { "default": "Florida", "fr": "Floride" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020781,
+        "gameType": 2,
+        "gameDate": "2026-01-20",
+        "startTimeUTC": "2026-01-21T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "TBL",
+          "commonName": { "default": "Lightning" },
+          "placeName": { "default": "Tampa Bay" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020808,
+        "gameType": 2,
+        "gameDate": "2026-01-23",
+        "startTimeUTC": "2026-01-24T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NYR",
+          "commonName": { "default": "Rangers" },
+          "placeName": { "default": "New York" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020838,
+        "gameType": 2,
+        "gameDate": "2026-01-27",
+        "startTimeUTC": "2026-01-28T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "VAN",
+          "commonName": { "default": "Canucks" },
+          "placeName": { "default": "Vancouver" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020854,
+        "gameType": 2,
+        "gameDate": "2026-01-29",
+        "startTimeUTC": "2026-01-30T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "EDM",
+          "commonName": { "default": "Oilers" },
+          "placeName": { "default": "Edmonton" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020863,
+        "gameType": 2,
+        "gameDate": "2026-01-31",
+        "startTimeUTC": "2026-01-31T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "CGY",
+          "commonName": { "default": "Flames" },
+          "placeName": { "default": "Calgary" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020881,
+        "gameType": 2,
+        "gameDate": "2026-02-02",
+        "startTimeUTC": "2026-02-03T01:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "CHI",
+          "commonName": { "default": "Blackhawks" },
+          "placeName": { "default": "Chicago" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020897,
+        "gameType": 2,
+        "gameDate": "2026-02-04",
+        "startTimeUTC": "2026-02-05T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "COL",
+          "commonName": { "default": "Avalanche" },
+          "placeName": { "default": "Colorado" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020928,
+        "gameType": 2,
+        "gameDate": "2026-02-26",
+        "startTimeUTC": "2026-02-27T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CGY",
+          "commonName": { "default": "Flames" },
+          "placeName": { "default": "Calgary" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020936,
+        "gameType": 2,
+        "gameDate": "2026-02-28",
+        "startTimeUTC": "2026-02-28T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "EDM",
+          "commonName": { "default": "Oilers" },
+          "placeName": { "default": "Edmonton" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020950,
+        "gameType": 2,
+        "gameDate": "2026-03-01",
+        "startTimeUTC": "2026-03-01T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WPG",
+          "commonName": { "default": "Jets" },
+          "placeName": { "default": "Winnipeg" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020969,
+        "gameType": 2,
+        "gameDate": "2026-03-03",
+        "startTimeUTC": "2026-03-04T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "MTL",
+          "commonName": { "default": "Canadiens" },
+          "placeName": { "default": "Montréal" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020989,
+        "gameType": 2,
+        "gameDate": "2026-03-06",
+        "startTimeUTC": "2026-03-07T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "STL",
+          "commonName": { "default": "Blues" },
+          "placeName": { "default": "St. Louis" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020999,
+        "gameType": 2,
+        "gameDate": "2026-03-07",
+        "startTimeUTC": "2026-03-08T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NYI",
+          "commonName": { "default": "Islanders" },
+          "placeName": { "default": "New York" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025021013,
+        "gameType": 2,
+        "gameDate": "2026-03-10",
+        "startTimeUTC": "2026-03-10T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "BUF",
+          "commonName": { "default": "Sabres" },
+          "placeName": { "default": "Buffalo" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021027,
+        "gameType": 2,
+        "gameDate": "2026-03-12",
+        "startTimeUTC": "2026-03-12T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021048,
+        "gameType": 2,
+        "gameDate": "2026-03-14",
+        "startTimeUTC": "2026-03-14T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "MTL",
+          "commonName": { "default": "Canadiens" },
+          "placeName": { "default": "Montréal" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021058,
+        "gameType": 2,
+        "gameDate": "2026-03-15",
+        "startTimeUTC": "2026-03-15T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "OTT",
+          "commonName": { "default": "Senators", "fr": "Sénateurs" },
+          "placeName": { "default": "Ottawa" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021073,
+        "gameType": 2,
+        "gameDate": "2026-03-17",
+        "startTimeUTC": "2026-03-18T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "EDM",
+          "commonName": { "default": "Oilers" },
+          "placeName": { "default": "Edmonton" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021092,
+        "gameType": 2,
+        "gameDate": "2026-03-19",
+        "startTimeUTC": "2026-03-20T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "BUF",
+          "commonName": { "default": "Sabres" },
+          "placeName": { "default": "Buffalo" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 0
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021103,
+        "gameType": 2,
+        "gameDate": "2026-03-21",
+        "startTimeUTC": "2026-03-21T20:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021129,
+        "gameType": 2,
+        "gameDate": "2026-03-24",
+        "startTimeUTC": "2026-03-25T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "NSH",
+          "commonName": { "default": "Predators" },
+          "placeName": { "default": "Nashville" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021143,
+        "gameType": 2,
+        "gameDate": "2026-03-26",
+        "startTimeUTC": "2026-03-27T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "STL",
+          "commonName": { "default": "Blues" },
+          "placeName": { "default": "St. Louis" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025021158,
+        "gameType": 2,
+        "gameDate": "2026-03-28",
+        "startTimeUTC": "2026-03-28T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021177,
+        "gameType": 2,
+        "gameDate": "2026-03-30",
+        "startTimeUTC": "2026-03-31T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "STL",
+          "commonName": { "default": "Blues" },
+          "placeName": { "default": "St. Louis" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021190,
+        "gameType": 2,
+        "gameDate": "2026-04-01",
+        "startTimeUTC": "2026-04-02T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021202,
+        "gameType": 2,
+        "gameDate": "2026-04-02",
+        "startTimeUTC": "2026-04-03T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "TOR",
+          "commonName": { "default": "Maple Leafs" },
+          "placeName": { "default": "Toronto" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021220,
+        "gameType": 2,
+        "gameDate": "2026-04-04",
+        "startTimeUTC": "2026-04-05T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NSH",
+          "commonName": { "default": "Predators" },
+          "placeName": { "default": "Nashville" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021231,
+        "gameType": 2,
+        "gameDate": "2026-04-06",
+        "startTimeUTC": "2026-04-07T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CHI",
+          "commonName": { "default": "Blackhawks" },
+          "placeName": { "default": "Chicago" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021246,
+        "gameType": 2,
+        "gameDate": "2026-04-08",
+        "startTimeUTC": "2026-04-09T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "EDM",
+          "commonName": { "default": "Oilers" },
+          "placeName": { "default": "Edmonton" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021258,
+        "gameType": 2,
+        "gameDate": "2026-04-09",
+        "startTimeUTC": "2026-04-10T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021275,
+        "gameType": 2,
+        "gameDate": "2026-04-11",
+        "startTimeUTC": "2026-04-12T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VAN",
+          "commonName": { "default": "Canucks" },
+          "placeName": { "default": "Vancouver" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025021287,
+        "gameType": 2,
+        "gameDate": "2026-04-13",
+        "startTimeUTC": "2026-04-14T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "NSH",
+          "commonName": { "default": "Predators" },
+          "placeName": { "default": "Nashville" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021305,
+        "gameType": 2,
+        "gameDate": "2026-04-15",
+        "startTimeUTC": "2026-04-16T00:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "CHI",
+          "commonName": { "default": "Blackhawks" },
+          "placeName": { "default": "Chicago" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021308,
+        "gameType": 2,
+        "gameDate": "2026-04-16",
+        "startTimeUTC": "2026-04-17T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "WPG",
+          "commonName": { "default": "Jets" },
+          "placeName": { "default": "Winnipeg" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      }
+    ],
+    "WSH": [
+      {
+        "id": 2025010013,
+        "gameType": 1,
+        "gameDate": "2025-09-21",
+        "startTimeUTC": "2025-09-21T21:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010036,
+        "gameType": 1,
+        "gameDate": "2025-09-25",
+        "startTimeUTC": "2025-09-25T23:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010059,
+        "gameType": 1,
+        "gameDate": "2025-09-28",
+        "startTimeUTC": "2025-09-28T19:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025010071,
+        "gameType": 1,
+        "gameDate": "2025-09-30",
+        "startTimeUTC": "2025-09-30T23:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010078,
+        "gameType": 1,
+        "gameDate": "2025-10-02",
+        "startTimeUTC": "2025-10-02T23:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025010093,
+        "gameType": 1,
+        "gameDate": "2025-10-04",
+        "startTimeUTC": "2025-10-04T23:00:00Z",
+        "gameState": "FINAL",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020005,
+        "gameType": 2,
+        "gameDate": "2025-10-08",
+        "startTimeUTC": "2025-10-08T23:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020028,
+        "gameType": 2,
+        "gameDate": "2025-10-11",
+        "startTimeUTC": "2025-10-11T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "NYI",
+          "commonName": { "default": "Islanders" },
+          "placeName": { "default": "New York" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020038,
+        "gameType": 2,
+        "gameDate": "2025-10-12",
+        "startTimeUTC": "2025-10-12T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "NYR",
+          "commonName": { "default": "Rangers" },
+          "placeName": { "default": "New York" },
+          "score": 0
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020052,
+        "gameType": 2,
+        "gameDate": "2025-10-14",
+        "startTimeUTC": "2025-10-14T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "TBL",
+          "commonName": { "default": "Lightning" },
+          "placeName": { "default": "Tampa Bay" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020073,
+        "gameType": 2,
+        "gameDate": "2025-10-17",
+        "startTimeUTC": "2025-10-17T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "MIN",
+          "commonName": { "default": "Wild" },
+          "placeName": { "default": "Minnesota" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020089,
+        "gameType": 2,
+        "gameDate": "2025-10-19",
+        "startTimeUTC": "2025-10-19T16:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VAN",
+          "commonName": { "default": "Canucks" },
+          "placeName": { "default": "Vancouver" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020102,
+        "gameType": 2,
+        "gameDate": "2025-10-21",
+        "startTimeUTC": "2025-10-21T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SEA",
+          "commonName": { "default": "Kraken" },
+          "placeName": { "default": "Seattle" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020125,
+        "gameType": 2,
+        "gameDate": "2025-10-24",
+        "startTimeUTC": "2025-10-24T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020135,
+        "gameType": 2,
+        "gameDate": "2025-10-25",
+        "startTimeUTC": "2025-10-25T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "OTT",
+          "commonName": { "default": "Senators", "fr": "Sénateurs" },
+          "placeName": { "default": "Ottawa" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020159,
+        "gameType": 2,
+        "gameDate": "2025-10-28",
+        "startTimeUTC": "2025-10-29T00:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "DAL",
+          "commonName": { "default": "Stars" },
+          "placeName": { "default": "Dallas" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020179,
+        "gameType": 2,
+        "gameDate": "2025-10-31",
+        "startTimeUTC": "2025-10-31T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NYI",
+          "commonName": { "default": "Islanders" },
+          "placeName": { "default": "New York" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020186,
+        "gameType": 2,
+        "gameDate": "2025-11-01",
+        "startTimeUTC": "2025-11-01T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "BUF",
+          "commonName": { "default": "Sabres" },
+          "placeName": { "default": "Buffalo" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020214,
+        "gameType": 2,
+        "gameDate": "2025-11-05",
+        "startTimeUTC": "2025-11-06T00:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "STL",
+          "commonName": { "default": "Blues" },
+          "placeName": { "default": "St. Louis" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020221,
+        "gameType": 2,
+        "gameDate": "2025-11-06",
+        "startTimeUTC": "2025-11-07T00:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "PIT",
+          "commonName": { "default": "Penguins" },
+          "placeName": { "default": "Pittsburgh" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020236,
+        "gameType": 2,
+        "gameDate": "2025-11-08",
+        "startTimeUTC": "2025-11-09T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "TBL",
+          "commonName": { "default": "Lightning" },
+          "placeName": { "default": "Tampa Bay" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020259,
+        "gameType": 2,
+        "gameDate": "2025-11-11",
+        "startTimeUTC": "2025-11-12T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "CAR",
+          "commonName": { "default": "Hurricanes" },
+          "placeName": { "default": "Carolina", "fr": "Caroline" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020273,
+        "gameType": 2,
+        "gameDate": "2025-11-13",
+        "startTimeUTC": "2025-11-14T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "FLA",
+          "commonName": { "default": "Panthers" },
+          "placeName": { "default": "Florida", "fr": "Floride" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020288,
+        "gameType": 2,
+        "gameDate": "2025-11-15",
+        "startTimeUTC": "2025-11-16T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020304,
+        "gameType": 2,
+        "gameDate": "2025-11-17",
+        "startTimeUTC": "2025-11-18T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "LAK",
+          "commonName": { "default": "Kings" },
+          "placeName": { "default": "Los Angeles" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020315,
+        "gameType": 2,
+        "gameDate": "2025-11-19",
+        "startTimeUTC": "2025-11-20T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "EDM",
+          "commonName": { "default": "Oilers" },
+          "placeName": { "default": "Edmonton" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020320,
+        "gameType": 2,
+        "gameDate": "2025-11-20",
+        "startTimeUTC": "2025-11-21T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 8
+        },
+        "homeTeam": {
+          "abbrev": "MTL",
+          "commonName": { "default": "Canadiens" },
+          "placeName": { "default": "Montréal" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020341,
+        "gameType": 2,
+        "gameDate": "2025-11-22",
+        "startTimeUTC": "2025-11-23T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "TBL",
+          "commonName": { "default": "Lightning" },
+          "placeName": { "default": "Tampa Bay" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020356,
+        "gameType": 2,
+        "gameDate": "2025-11-24",
+        "startTimeUTC": "2025-11-25T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020367,
+        "gameType": 2,
+        "gameDate": "2025-11-26",
+        "startTimeUTC": "2025-11-27T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WPG",
+          "commonName": { "default": "Jets" },
+          "placeName": { "default": "Winnipeg" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020386,
+        "gameType": 2,
+        "gameDate": "2025-11-28",
+        "startTimeUTC": "2025-11-28T22:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "TOR",
+          "commonName": { "default": "Maple Leafs" },
+          "placeName": { "default": "Toronto" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020402,
+        "gameType": 2,
+        "gameDate": "2025-11-30",
+        "startTimeUTC": "2025-11-30T18:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "NYI",
+          "commonName": { "default": "Islanders" },
+          "placeName": { "default": "New York" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020420,
+        "gameType": 2,
+        "gameDate": "2025-12-02",
+        "startTimeUTC": "2025-12-03T03:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "LAK",
+          "commonName": { "default": "Kings" },
+          "placeName": { "default": "Los Angeles" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020425,
+        "gameType": 2,
+        "gameDate": "2025-12-03",
+        "startTimeUTC": "2025-12-04T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020440,
+        "gameType": 2,
+        "gameDate": "2025-12-05",
+        "startTimeUTC": "2025-12-06T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020459,
+        "gameType": 2,
+        "gameDate": "2025-12-07",
+        "startTimeUTC": "2025-12-08T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020485,
+        "gameType": 2,
+        "gameDate": "2025-12-11",
+        "startTimeUTC": "2025-12-12T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CAR",
+          "commonName": { "default": "Hurricanes" },
+          "placeName": { "default": "Carolina", "fr": "Caroline" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020503,
+        "gameType": 2,
+        "gameDate": "2025-12-13",
+        "startTimeUTC": "2025-12-14T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WPG",
+          "commonName": { "default": "Jets" },
+          "placeName": { "default": "Winnipeg" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020526,
+        "gameType": 2,
+        "gameDate": "2025-12-16",
+        "startTimeUTC": "2025-12-17T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "MIN",
+          "commonName": { "default": "Wild" },
+          "placeName": { "default": "Minnesota" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020539,
+        "gameType": 2,
+        "gameDate": "2025-12-18",
+        "startTimeUTC": "2025-12-19T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "TOR",
+          "commonName": { "default": "Maple Leafs" },
+          "placeName": { "default": "Toronto" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020550,
+        "gameType": 2,
+        "gameDate": "2025-12-20",
+        "startTimeUTC": "2025-12-20T17:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "DET",
+          "commonName": { "default": "Red Wings" },
+          "placeName": { "default": "Detroit" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020562,
+        "gameType": 2,
+        "gameDate": "2025-12-21",
+        "startTimeUTC": "2025-12-21T18:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "DET",
+          "commonName": { "default": "Red Wings" },
+          "placeName": { "default": "Detroit" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020576,
+        "gameType": 2,
+        "gameDate": "2025-12-23",
+        "startTimeUTC": "2025-12-24T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NYR",
+          "commonName": { "default": "Rangers" },
+          "placeName": { "default": "New York" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020592,
+        "gameType": 2,
+        "gameDate": "2025-12-27",
+        "startTimeUTC": "2025-12-28T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020607,
+        "gameType": 2,
+        "gameDate": "2025-12-29",
+        "startTimeUTC": "2025-12-30T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "FLA",
+          "commonName": { "default": "Panthers" },
+          "placeName": { "default": "Florida", "fr": "Floride" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020622,
+        "gameType": 2,
+        "gameDate": "2025-12-31",
+        "startTimeUTC": "2025-12-31T17:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NYR",
+          "commonName": { "default": "Rangers" },
+          "placeName": { "default": "New York" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020632,
+        "gameType": 2,
+        "gameDate": "2026-01-01",
+        "startTimeUTC": "2026-01-01T18:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "OTT",
+          "commonName": { "default": "Senators", "fr": "Sénateurs" },
+          "placeName": { "default": "Ottawa" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020652,
+        "gameType": 2,
+        "gameDate": "2026-01-03",
+        "startTimeUTC": "2026-01-04T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CHI",
+          "commonName": { "default": "Blackhawks" },
+          "placeName": { "default": "Chicago" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020663,
+        "gameType": 2,
+        "gameDate": "2026-01-05",
+        "startTimeUTC": "2026-01-06T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "ANA",
+          "commonName": { "default": "Ducks" },
+          "placeName": { "default": "Anaheim" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020677,
+        "gameType": 2,
+        "gameDate": "2026-01-07",
+        "startTimeUTC": "2026-01-08T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "DAL",
+          "commonName": { "default": "Stars" },
+          "placeName": { "default": "Dallas" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020694,
+        "gameType": 2,
+        "gameDate": "2026-01-09",
+        "startTimeUTC": "2026-01-10T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "CHI",
+          "commonName": { "default": "Blackhawks" },
+          "placeName": { "default": "Chicago" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020713,
+        "gameType": 2,
+        "gameDate": "2026-01-11",
+        "startTimeUTC": "2026-01-12T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "NSH",
+          "commonName": { "default": "Predators" },
+          "placeName": { "default": "Nashville" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020727,
+        "gameType": 2,
+        "gameDate": "2026-01-13",
+        "startTimeUTC": "2026-01-14T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "MTL",
+          "commonName": { "default": "Canadiens" },
+          "placeName": { "default": "Montréal" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020742,
+        "gameType": 2,
+        "gameDate": "2026-01-15",
+        "startTimeUTC": "2026-01-16T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "SJS",
+          "commonName": { "default": "Sharks" },
+          "placeName": { "default": "San Jose" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020761,
+        "gameType": 2,
+        "gameDate": "2026-01-17",
+        "startTimeUTC": "2026-01-18T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "FLA",
+          "commonName": { "default": "Panthers" },
+          "placeName": { "default": "Florida", "fr": "Floride" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020771,
+        "gameType": 2,
+        "gameDate": "2026-01-19",
+        "startTimeUTC": "2026-01-19T21:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "COL",
+          "commonName": { "default": "Avalanche" },
+          "placeName": { "default": "Colorado" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020792,
+        "gameType": 2,
+        "gameDate": "2026-01-21",
+        "startTimeUTC": "2026-01-22T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "VAN",
+          "commonName": { "default": "Canucks" },
+          "placeName": { "default": "Vancouver" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020806,
+        "gameType": 2,
+        "gameDate": "2026-01-23",
+        "startTimeUTC": "2026-01-24T02:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "CGY",
+          "commonName": { "default": "Flames" },
+          "placeName": { "default": "Calgary" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020818,
+        "gameType": 2,
+        "gameDate": "2026-01-24",
+        "startTimeUTC": "2026-01-25T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "EDM",
+          "commonName": { "default": "Oilers" },
+          "placeName": { "default": "Edmonton" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020839,
+        "gameType": 2,
+        "gameDate": "2026-01-27",
+        "startTimeUTC": "2026-01-28T03:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "SEA",
+          "commonName": { "default": "Kraken" },
+          "placeName": { "default": "Seattle" },
+          "score": 5
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020846,
+        "gameType": 2,
+        "gameDate": "2026-01-29",
+        "startTimeUTC": "2026-01-30T00:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "DET",
+          "commonName": { "default": "Red Wings" },
+          "placeName": { "default": "Detroit" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025020864,
+        "gameType": 2,
+        "gameDate": "2026-01-31",
+        "startTimeUTC": "2026-01-31T22:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CAR",
+          "commonName": { "default": "Hurricanes" },
+          "placeName": { "default": "Carolina", "fr": "Caroline" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025020878,
+        "gameType": 2,
+        "gameDate": "2026-02-02",
+        "startTimeUTC": "2026-02-03T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NYI",
+          "commonName": { "default": "Islanders" },
+          "placeName": { "default": "New York" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020889,
+        "gameType": 2,
+        "gameDate": "2026-02-03",
+        "startTimeUTC": "2026-02-04T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020908,
+        "gameType": 2,
+        "gameDate": "2026-02-05",
+        "startTimeUTC": "2026-02-06T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NSH",
+          "commonName": { "default": "Predators" },
+          "placeName": { "default": "Nashville" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020911,
+        "gameType": 2,
+        "gameDate": "2026-02-25",
+        "startTimeUTC": "2026-02-26T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020931,
+        "gameType": 2,
+        "gameDate": "2026-02-27",
+        "startTimeUTC": "2026-02-28T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020940,
+        "gameType": 2,
+        "gameDate": "2026-02-28",
+        "startTimeUTC": "2026-03-01T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "MTL",
+          "commonName": { "default": "Canadiens" },
+          "placeName": { "default": "Montréal" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020962,
+        "gameType": 2,
+        "gameDate": "2026-03-03",
+        "startTimeUTC": "2026-03-04T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "UTA",
+          "commonName": { "default": "Mammoth" },
+          "placeName": { "default": "Utah" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025020990,
+        "gameType": 2,
+        "gameDate": "2026-03-07",
+        "startTimeUTC": "2026-03-07T17:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021009,
+        "gameType": 2,
+        "gameDate": "2026-03-09",
+        "startTimeUTC": "2026-03-09T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "CGY",
+          "commonName": { "default": "Flames" },
+          "placeName": { "default": "Calgary" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021026,
+        "gameType": 2,
+        "gameDate": "2026-03-11",
+        "startTimeUTC": "2026-03-11T23:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021028,
+        "gameType": 2,
+        "gameDate": "2026-03-12",
+        "startTimeUTC": "2026-03-12T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "BUF",
+          "commonName": { "default": "Sabres" },
+          "placeName": { "default": "Buffalo" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021044,
+        "gameType": 2,
+        "gameDate": "2026-03-14",
+        "startTimeUTC": "2026-03-14T19:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "BOS",
+          "commonName": { "default": "Bruins" },
+          "placeName": { "default": "Boston" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025021079,
+        "gameType": 2,
+        "gameDate": "2026-03-18",
+        "startTimeUTC": "2026-03-18T23:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "OTT",
+          "commonName": { "default": "Senators", "fr": "Sénateurs" },
+          "placeName": { "default": "Ottawa" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021095,
+        "gameType": 2,
+        "gameDate": "2026-03-20",
+        "startTimeUTC": "2026-03-20T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021111,
+        "gameType": 2,
+        "gameDate": "2026-03-22",
+        "startTimeUTC": "2026-03-22T16:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "COL",
+          "commonName": { "default": "Avalanche" },
+          "placeName": { "default": "Colorado" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "gameOutcome": { "lastPeriodType": "OT" }
+      },
+      {
+        "id": 2025021128,
+        "gameType": 2,
+        "gameDate": "2026-03-24",
+        "startTimeUTC": "2026-03-25T00:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "STL",
+          "commonName": { "default": "Blues" },
+          "placeName": { "default": "St. Louis" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021146,
+        "gameType": 2,
+        "gameDate": "2026-03-26",
+        "startTimeUTC": "2026-03-27T01:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 7
+        },
+        "homeTeam": {
+          "abbrev": "UTA",
+          "commonName": { "default": "Mammoth" },
+          "placeName": { "default": "Utah" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021166,
+        "gameType": 2,
+        "gameDate": "2026-03-28",
+        "startTimeUTC": "2026-03-29T02:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 5
+        },
+        "homeTeam": {
+          "abbrev": "VGK",
+          "commonName": { "default": "Golden Knights" },
+          "placeName": { "default": "Vegas" },
+          "score": 4
+        },
+        "gameOutcome": { "lastPeriodType": "SO" }
+      },
+      {
+        "id": 2025021184,
+        "gameType": 2,
+        "gameDate": "2026-03-31",
+        "startTimeUTC": "2026-03-31T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "PHI",
+          "commonName": { "default": "Flyers" },
+          "placeName": { "default": "Philadelphia", "fr": "Philadelphie" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021194,
+        "gameType": 2,
+        "gameDate": "2026-04-02",
+        "startTimeUTC": "2026-04-02T23:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "homeTeam": {
+          "abbrev": "NJD",
+          "commonName": { "default": "Devils" },
+          "placeName": { "default": "New Jersey" },
+          "score": 7
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021213,
+        "gameType": 2,
+        "gameDate": "2026-04-04",
+        "startTimeUTC": "2026-04-04T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "BUF",
+          "commonName": { "default": "Sabres" },
+          "placeName": { "default": "Buffalo" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 6
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021227,
+        "gameType": 2,
+        "gameDate": "2026-04-05",
+        "startTimeUTC": "2026-04-05T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 1
+        },
+        "homeTeam": {
+          "abbrev": "NYR",
+          "commonName": { "default": "Rangers" },
+          "placeName": { "default": "New York" },
+          "score": 8
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021245,
+        "gameType": 2,
+        "gameDate": "2026-04-08",
+        "startTimeUTC": "2026-04-08T23:30:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 4
+        },
+        "homeTeam": {
+          "abbrev": "TOR",
+          "commonName": { "default": "Maple Leafs" },
+          "placeName": { "default": "Toronto" },
+          "score": 0
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021263,
+        "gameType": 2,
+        "gameDate": "2026-04-11",
+        "startTimeUTC": "2026-04-11T19:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 6
+        },
+        "homeTeam": {
+          "abbrev": "PIT",
+          "commonName": { "default": "Penguins" },
+          "placeName": { "default": "Pittsburgh" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021276,
+        "gameType": 2,
+        "gameDate": "2026-04-12",
+        "startTimeUTC": "2026-04-12T19:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "PIT",
+          "commonName": { "default": "Penguins" },
+          "placeName": { "default": "Pittsburgh" },
+          "score": 0
+        },
+        "homeTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 3
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      },
+      {
+        "id": 2025021295,
+        "gameType": 2,
+        "gameDate": "2026-04-14",
+        "startTimeUTC": "2026-04-14T23:00:00Z",
+        "gameState": "OFF",
+        "gameScheduleState": "OK",
+        "awayTeam": {
+          "abbrev": "WSH",
+          "commonName": { "default": "Capitals" },
+          "placeName": { "default": "Washington" },
+          "score": 2
+        },
+        "homeTeam": {
+          "abbrev": "CBJ",
+          "commonName": { "default": "Blue Jackets" },
+          "placeName": { "default": "Columbus" },
+          "score": 1
+        },
+        "gameOutcome": { "lastPeriodType": "REG" }
+      }
+    ]
+  }
+}

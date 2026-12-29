@@ -1,83 +1,49 @@
-# Sharks Schedule
+# Liljegren schedule
 
-This project provides a schedule for the San Jose Sharks, built with React and Vite. It includes features such as viewing upcoming and past games, win probability calculations, and player statistics.
+Every game Timothy Liljegren plays, in your local time. The app starts from his
+player id and works out the rest: which team he is on, his number, the schedule,
+the season and the colours. When he is traded, the app follows within an hour.
 
-## Getting Started
+## Run it
 
-### Prerequisites
+Needs Node 22.12 or newer.
 
-- Node.js (version 14 or higher)
-- npm (version 6 or higher)
-
-### Installation
-
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/fiskkrok/sharks-schedule.git
-   cd sharks-schedule
-   ```
-
-2. Install dependencies:
-   ```sh
-   npm install
-   ```
-
-### Running the Project
-
-To start the development server:
 ```sh
-npm run dev
-```
-
-To build the project for production:
-```sh
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run lint
 npm run build
 ```
 
-To preview the production build:
-```sh
-npm run preview
-```
+`npm run preview` serves the production build. Build it with
+`VITE_API_URL=/api npm run build` first, because the proxy below only accepts
+requests from the live site.
 
-To lint the project:
-```sh
-npm run lint
-```
+## Where the data comes from
 
-## Features
+All of it is from the NHL's public web API (`api-web.nhle.com`), which browsers
+can't call directly because it sends no CORS headers.
 
-- View upcoming and past games for the San Jose Sharks
-- Calculate win probabilities for upcoming games
-- View detailed player statistics
-- Dark mode support
+- In development, Vite forwards `/api/*` to the NHL (`vite.config.js`).
+- In production, a Cloudflare worker does the same. Its address is in
+  `src/config.js`; set `VITE_API_URL` at build time to use another one. The
+  worker only allows the live site's origin, so Azure's pull request previews
+  load but show no data.
 
-## Usage
+The API is undocumented and can change without notice.
 
-### Viewing the Schedule
+## How it fits together
 
-The main page displays the upcoming and past games for the San Jose Sharks. You can click on a game card to view detailed statistics for that game.
+| File                       | Job                                                   |
+| -------------------------- | ----------------------------------------------------- |
+| `src/config.js`            | The player id. Change it to follow someone else.      |
+| `src/lib/loadPlayer.js`    | Fetches everything, starting from the player          |
+| `src/lib/season.js`        | Builds his season as one list of games, across trades |
+| `src/lib/teams.js`         | Sweater colours for all 32 teams                      |
+| `src/lib/theme.js`         | Turns those into a readable light and dark theme      |
+| `src/lib/winEstimate.js`   | The win chance, and how it was checked                |
+| `src/hooks/useLiveGame.js` | Polls the boxscore while a game is on                 |
 
-### Win Probability
-
-For upcoming games, the win probability is displayed on the game card. Click on the probability bar to view detailed probability calculations.
-
-### Player Statistics
-
-Click on the player button to view detailed statistics for a specific player, including season stats, career progression, and recent games.
-
-## Contributing
-
-We welcome contributions to improve this project. To contribute, please follow these steps:
-
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/your-feature-name`)
-3. Make your changes
-4. Commit your changes (`git commit -m 'Add some feature'`)
-5. Push to the branch (`git push origin feature/your-feature-name`)
-6. Open a pull request
-
-Please ensure your code follows our coding standards and includes appropriate tests.
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+A new or renamed team gets a neutral grey theme until it is added to
+`teams.js`.

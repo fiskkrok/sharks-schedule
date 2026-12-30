@@ -125,7 +125,7 @@ export default function GameDialog({
       {final && (
         <p className="my-4 flex items-center gap-3">
           <TeamLogo team={game.us} mode={mode} className="size-11" />
-          <span className="font-display text-5xl leading-none font-extrabold tabular-nums">
+          <span className="font-display text-5xl leading-none font-extrabold whitespace-nowrap tabular-nums">
             {game.us.score}–{game.them.score}
           </span>
           <TeamLogo team={game.them} mode={mode} className="size-11" />

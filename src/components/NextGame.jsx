@@ -24,10 +24,10 @@ function Live({ live, playerId, firstName, mode }) {
           : `${period} ${clock?.timeRemaining ?? ''}`}
       </p>
       <p className="mt-1 flex items-center gap-4">
-        <span className={`${HEADLINE} tabular-nums`}>
+        <span className={`${HEADLINE} shrink-0 whitespace-nowrap tabular-nums`}>
           {us.score ?? 0}–{them.score ?? 0}
         </span>
-        <TeamLogo team={game.them} mode={mode} className="size-12" />
+        <TeamLogo team={game.them} mode={mode} className="size-12 shrink-0" />
         <span>{text.opponentLine(game)}</span>
       </p>
       <p className="mt-3">

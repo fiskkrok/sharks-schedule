@@ -57,7 +57,7 @@ function Row({ game, mode, showTeam, onOpen }) {
         <span className="text-right">
           {final ? (
             <>
-              <span className="block font-display text-2xl leading-none font-bold tabular-nums">
+              <span className="block font-display text-2xl leading-none font-bold whitespace-nowrap tabular-nums">
                 {game.us.score}–{game.them.score}
               </span>
               <span className="text-[0.9375rem] text-muted">
